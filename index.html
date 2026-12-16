@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CrosBoss">
+<meta name="theme-color" content="#0a1d20">
+<title>CrosBoss3000</title>
+<meta name="claude:search" content="A kid's personal home base app with a daily mission checklist, XP levels, coins, a birthday countdown and daily video and target-practice challenges. It also has a math boss battle game where you answer addition, subtraction, multiplication and division questions to defeat cartoon bosses. It looks like a teal cartoon game screen with orange and lime accents, starring a cartoon kid in round glasses and cartoon bosses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2a2e;--panel:#17403f;--panel2:#1f5250;--edge:#0a1d20;--ink:#f4fbf6;--dim:#a9cfc6;--hot:#ff7a1a;--xp:#9be23c;--gold:#ffd23f;--red:#ff4d5e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
+.px{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;line-height:1.2}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:var(--edge);border-bottom:0;padding:16px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(20px,5vw,34px);color:var(--hot);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+h1 b{color:var(--gold)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:var(--panel);border:0;border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.25);padding:8px 12px;font-size:16px;display:flex;gap:8px;align-items:center}
+.coin{width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:inset -3px -3px 0 #c9971a}
+.lvl{margin:14px 0 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:24px;background:#0a1d20;border-radius:99px;position:relative;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--xp);box-shadow:inset 0 -5px 0 rgba(0,0,0,.25);transition:width .4s}
+.bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#fff;text-shadow:2px 2px 0 #000}
+.rank{font-size:16px;color:var(--xp)}
+nav{display:flex;gap:6px;margin-top:14px}
+nav button{background:var(--panel);padding:14px 18px;font-size:16px;border:0;border-radius:16px 16px 0 0;min-height:48px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--gold)}
+main{padding-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--panel);border:0;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.25);padding:18px}
+.card h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.big{grid-column:1/-1}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.hero .art{width:150px}
+.logo{display:flex;gap:12px;align-items:center}.logo .art{width:54px;height:54px;background:var(--panel2);border-radius:50%;overflow:hidden;padding:4px;flex:none}
+.hero p{margin:6px 0 0;color:var(--dim)}
+.hero .hi{font-size:clamp(24px,5vw,32px);color:var(--ink)}
+.bday{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.bday .n{font-size:clamp(36px,9vw,56px);color:var(--hot);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.missions{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.missions button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:var(--panel2);border:0;border-radius:14px;padding:10px 12px;min-height:50px;font-weight:800}
+.box{width:26px;height:26px;flex:none;border-radius:8px;background:#0a1d20;border:3px solid var(--dim);display:grid;place-items:center;color:#000;font-size:16px}
+.done .box{background:var(--xp);border-color:var(--xp)}
+.done{opacity:.75}.done .t{text-decoration:line-through}
+.missions small{margin-left:auto;color:var(--xp);font-size:15px;font-family:Fredoka,Nunito,sans-serif;font-weight:700}
+.prog{font-size:15px;color:var(--dim);margin:12px 0 0}
+.daily p{margin:0;font-size:18px;font-weight:800}
+.daily .a{color:var(--dim);margin-top:8px;font-weight:600}
+.trophies{display:flex;flex-wrap:wrap;gap:12px}
+.tro{background:var(--panel2);border:0;border-radius:14px;padding:10px;text-align:center;width:120px}
+.tro .art{width:72px;margin:0 auto}
+.tro div{font-size:19px;margin-top:6px}
+.tro.no .art{filter:brightness(0) opacity(.5)}
+details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;min-height:44px;display:flex;align-items:center}
+.edit{display:grid;gap:8px;margin-top:8px}
+.edit div{display:flex;gap:8px}
+.edit input{flex:1;font:16px Nunito,sans-serif;padding:10px;border:0;border-radius:14px;background:#0b2023;color:var(--ink)}
+.btn{background:var(--hot);color:#000;border:0;border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.25);padding:12px 16px;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:15px;min-height:48px}
+.btn.g{background:var(--panel2);color:var(--ink)}
+.x{background:#3a1218;color:var(--red);border:0;border-radius:14px;width:48px;font-weight:900}
+/* battle */
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.boss{background:var(--panel);border:0;border-radius:20px;padding:16px;text-align:left;display:grid;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.boss:hover{background:var(--panel2)}
+.boss .art{width:110px}
+.boss b{font-size:21px;color:var(--gold)}
+.boss span{color:var(--dim);font-size:15px}
+.boss em{font-style:normal;font-size:19px;color:var(--xp)}
+.arena{background:radial-gradient(ellipse 80% 30% at 50% 100%,#5fbf4a 0 60%,transparent 61%),linear-gradient(#1d5e7a,#2d8a8f 72%,#3f9e5a 72%);border:0;border-radius:20px;padding:16px;position:relative;overflow:hidden;min-height:300px}
+.fighters{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;min-height:210px}
+.f{display:grid;justify-items:center;gap:8px}
+.art svg{display:block;width:100%;height:auto}
+#meC{width:120px}#bossC{width:170px}
+.hp{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:180px}
+.hp i{width:13px;height:13px;border-radius:50%;background:var(--red);box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.hp i.off{background:#333}
+.hp.me i{background:var(--hot)}
+.shake{animation:sh .35s}@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.dart{position:absolute;width:30px;height:10px;border-radius:6px;background:var(--hot);border-right:8px solid #2d6cdf;left:120px;bottom:120px;animation:fly .45s linear forwards}
+@keyframes fly{to{transform:translateX(min(60vw,640px))}}
+.pop{position:absolute;right:20%;top:20px;font-size:20px;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.35);animation:up .9s forwards}
+@keyframes up{to{transform:translateY(-30px);opacity:0}}
+.q{text-align:center;margin:18px 0 12px;font-size:clamp(26px,7vw,44px);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ans button{background:var(--panel2);border:0;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.25);font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:clamp(16px,4.5vw,24px);min-height:72px}
+.ans button:hover{background:#2a6a66}
+.ans .ok{background:var(--xp);color:#000}.ans .bad{background:var(--red)}
+.msg{text-align:center;min-height:28px;margin-top:10px;font-weight:800;color:var(--dim)}
+.combo{position:absolute;left:16px;top:12px;font-size:15px;color:var(--gold)}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px}
+.tables button{background:var(--panel2);border:0;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.25);font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:16px;min-height:64px}
+.tables button.mix{grid-column:1/-1;background:var(--hot);color:#000;font-size:16px}
+.tables small{display:block;font-size:16px;color:var(--xp);margin-top:6px}
+.end{text-align:center;padding:24px 10px}
+.end h2{font-size:clamp(18px,5vw,30px);color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.end p{font-size:18px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#000;border:0;border-radius:20px;padding:14px 18px;font-size:16px;z-index:9;display:none;text-align:center;max-width:90vw}
+.note{color:var(--dim);font-size:19px;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:520px){.hero{grid-template-columns:1fr;justify-items:start}#bossC{width:135px}#meC{width:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="logo"><div class="art" id="logoC"></div><h1 class="px">CrosBoss<b>3000</b></h1></div>
+   <div class="stats">
+    <div class="chip px"><span class="coin"></span><span id="coins">0</span></div>
+    <div class="chip px">🏆<span id="wins">0</span></div>
+   </div>
+  </div>
+  <div class="lvl">
+   <div class="chip px" id="lvl">LV 1</div>
+   <div class="bar"><i id="xpbar" style="width:0"></i><span class="px" id="xptext">0 / 100 XP</span></div>
+   <div class="rank px" id="rank">Rookie</div>
+  </div>
+  <nav role="tablist">
+   <button class="px" role="tab" id="t-hq" aria-selected="true">HQ</button>
+   <button class="px" role="tab" id="t-battle" aria-selected="false">Boss Battle</button>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <section id="hq">
+  <div class="grid">
+   <div class="card big hero">
+    <div class="art" id="heroC"></div>
+    <div>
+     <div class="px hi" id="hello">Welcome back, Boss.</div>
+     <p id="today"></p>
+    </div>
+   </div>
+
+   <div class="card">
+    <h2 class="px">Today's missions</h2>
+    <ul class="missions" id="missions"></ul>
+    <p class="prog px" id="mprog"></p>
+    <details>
+     <summary>Parent controls: edit missions</summary>
+     <div class="edit" id="edit"></div>
+     <div class="edit"><div><input id="newM" placeholder="New mission, e.g. Feed the dog" maxlength="40"><button class="btn" id="addM">Add</button></div></div>
+    </details>
+   </div>
+
+   <div class="card">
+    <h2 class="px">Birthday countdown</h2>
+    <div class="bday"><span class="n px" id="bdays">0</span><span id="bdayt">days until Crosby turns 9</span></div>
+    <p id="bdate" style="color:var(--dim);margin:8px 0 0"></p>
+    <h2 class="px" style="margin-top:22px">Boss joke of the day</h2>
+    <div class="daily"><p id="jq"></p><p class="a" id="ja"></p></div>
+   </div>
+
+   <div class="card daily">
+    <h2 class="px">Video editor challenge</h2>
+    <p id="vid"></p>
+    <p class="a">Bonus: show it to a grown-up for a high five.</p>
+   </div>
+
+   <div class="card daily">
+    <h2 class="px">Blaster training</h2>
+    <p id="nerf"></p>
+    <p class="a">Safety first: eye protection on, never aim at faces.</p>
+   </div>
+
+   <div class="card big">
+    <h2 class="px">Trophy room</h2>
+    <div class="trophies" id="trophies"></div>
+   </div>
+  </div>
+  <p class="note">Stars on the times-table buttons show how many times he has beaten each table. Missions reset every morning. Each one is worth 10 XP. Finish all of them for a 25 coin bonus.</p>
+ </section>
+
+ <section id="battle" hidden>
+  <div id="pickView">
+   <p style="margin-top:0;color:var(--dim)">Pick a boss. Get answers right to blast it. Three in a row is a COMBO and does double damage.</p>
+   <div class="pick" id="pick"></div>
+  </div>
+  <div id="tableView" class="card" hidden>
+   <h2 class="px">Which times table?</h2>
+   <p style="margin-top:0;color:var(--dim)">Pick one to practice. The golem keeps asking until you have it down.</p>
+   <div class="tables" id="tables"></div>
+   <p class="prog px" id="weakNote"></p>
+   <div class="row"><button class="btn g" id="tBack">Back</button></div>
+  </div>
+  <div id="fightView" hidden>
+   <div class="arena" id="arena">
+    <div class="combo px" id="combo"></div>
+    <div class="fighters">
+     <div class="f"><div class="art" id="meC"></div><div class="hp me" id="meHp"></div></div>
+     <div class="f"><div class="art" id="bossC"></div><div class="px" id="bossName" style="font-size:16px;color:var(--gold)"></div><div class="hp" id="bossHp"></div></div>
+    </div>
+   </div>
+   <div class="q px" id="q"></div>
+   <div class="ans" id="ans"></div>
+   <div class="msg" id="msg"></div>
+   <div class="row"><button class="btn g" id="flee">Run away</button></div>
+  </div>
+  <div id="endView" class="card end" hidden></div>
+ </section>
+</main>
+<div class="toast px" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='crosboss3000';
+const DEF_M=['Make your bed','Brush teeth (morning)','Get dressed','Homework done','Read for 20 minutes','Tidy your room','Brush teeth (night)'];
+const RANKS=['Rookie','Block Builder','Dart Sniper','Video Pro','Redstone Brain','Legend','Mega Boss','CrosBoss3000'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let S={xp:0,coins:0,wins:{},missions:DEF_M.map((n,i)=>({id:'m'+i,n})),day:'',done:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+let dbDoc=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(dbDoc)dbDoc.set(JSON.parse(JSON.stringify(S))).catch(()=>{})};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* cartoon art */
+const ART={"hero": "<ellipse cx=\"100\" cy=\"250\" rx=\"62\" ry=\"7\" fill=\"#000\" opacity=\".25\"/> <!-- legs --> <rect x=\"72\" y=\"196\" width=\"24\" height=\"48\" rx=\"10\" fill=\"#8a5a3c\"/> <rect x=\"104\" y=\"196\" width=\"24\" height=\"48\" rx=\"10\" fill=\"#8a5a3c\"/> <path d=\"M78 200v40M86 200v40M110 200v40M118 200v40\" stroke=\"#6b4229\" stroke-width=\"2\" opacity=\".6\"/> <rect x=\"64\" y=\"236\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#1d1d24\"/> <rect x=\"100\" y=\"236\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#1d1d24\"/> <!-- body --> <path d=\"M58 152q42-14 84 0l6 56q-48 10-96 0z\" fill=\"#1b2238\"/> <path d=\"M84 148q16 8 32 0\" stroke=\"#0c1020\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M54 202q46 10 92 0\" stroke=\"#0c1020\" stroke-width=\"5\" fill=\"none\"/> <!-- arms --> <path d=\"M60 158q-18 18-14 44\" stroke=\"#1b2238\" stroke-width=\"18\" stroke-linecap=\"round\" fill=\"none\"/> <path d=\"M140 158q18 14 20 34\" stroke=\"#1b2238\" stroke-width=\"18\" stroke-linecap=\"round\" fill=\"none\"/> <circle cx=\"46\" cy=\"204\" r=\"9\" fill=\"#f1c7a0\"/> <!-- blaster --> <g transform=\"rotate(-12 166 196)\"> <rect x=\"148\" y=\"186\" width=\"44\" height=\"16\" rx=\"5\" fill=\"#ff7a1a\"/> <rect x=\"186\" y=\"189\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#2d6cdf\"/> <rect x=\"156\" y=\"198\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#ffd23f\"/> <rect x=\"160\" y=\"180\" width=\"18\" height=\"8\" rx=\"3\" fill=\"#2d6cdf\"/> </g> <circle cx=\"160\" cy=\"198\" r=\"9\" fill=\"#f1c7a0\"/> <!-- head --> <circle cx=\"40\" cy=\"96\" r=\"0\"/> <ellipse cx=\"44\" cy=\"98\" rx=\"11\" ry=\"14\" fill=\"#e8b78f\"/> <ellipse cx=\"156\" cy=\"98\" rx=\"11\" ry=\"14\" fill=\"#e8b78f\"/> <ellipse cx=\"100\" cy=\"92\" rx=\"56\" ry=\"58\" fill=\"#f1c7a0\"/> <path d=\"M42 104C34 44 66 24 100 24C134 24 166 44 158 104L152 86H48Z\" fill=\"#3b2516\"/> <path d=\"M46 66Q100 34 154 66L154 86L146 80L138 88L128 80L118 88L108 80L98 88L88 80L78 88L68 80L58 88L48 82Z\" fill=\"#3b2516\"/> <path d=\"M58 52q40-22 84 0M70 40q24-10 48-4\" stroke=\"#5a3a1e\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M84 60l-4 18M104 58l-2 20M122 60l2 18\" stroke=\"#5a3a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/> <!-- glasses --> <g fill=\"#ffffff\" fill-opacity=\".25\" stroke=\"#8a5528\" stroke-width=\"5\"> <circle cx=\"76\" cy=\"100\" r=\"17\"/><circle cx=\"124\" cy=\"100\" r=\"17\"/> </g> <path d=\"M93 98q7-5 14 0\" stroke=\"#8a5528\" stroke-width=\"4\" fill=\"none\"/> <path d=\"M59 98h-12M141 98h12\" stroke=\"#8a5528\" stroke-width=\"4\"/> <path d=\"M64 90q6-6 12-4\" stroke=\"#fff\" stroke-width=\"3\" opacity=\".7\" fill=\"none\" stroke-linecap=\"round\"/> <!-- eyes --> <ellipse cx=\"77\" cy=\"102\" rx=\"5\" ry=\"6\" fill=\"#2a1a10\"/><circle cx=\"79\" cy=\"100\" r=\"1.8\" fill=\"#fff\"/> <ellipse cx=\"123\" cy=\"102\" rx=\"5\" ry=\"6\" fill=\"#2a1a10\"/><circle cx=\"125\" cy=\"100\" r=\"1.8\" fill=\"#fff\"/> <!-- nose, cheeks, smile --> <path d=\"M98 108q4 6 0 10\" stroke=\"#d99a72\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/> <circle cx=\"62\" cy=\"122\" r=\"8\" fill=\"#f29a8a\" opacity=\".5\"/><circle cx=\"138\" cy=\"122\" r=\"8\" fill=\"#f29a8a\" opacity=\".5\"/> <path d=\"M76 124q24 26 48 0z\" fill=\"#9c2f43\"/> <path d=\"M80 125h40l-3 6h-34z\" fill=\"#fff\"/> <path d=\"M86 140q14 6 28 0\" fill=\"#e86b7a\" opacity=\".8\"/>", "slime": "<ellipse cx=\"100\" cy=\"186\" rx=\"70\" ry=\"8\" fill=\"#000\" opacity=\".25\"/> <path d=\"M30 180Q20 110 60 80Q100 56 140 80Q180 110 170 180Z\" fill=\"#7ed957\"/> <path d=\"M40 176Q36 120 66 94\" stroke=\"#b6f08f\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/> <path d=\"M30 180Q100 196 170 180L170 172Q100 186 30 172Z\" fill=\"#4fa83a\"/> <circle cx=\"52\" cy=\"150\" r=\"7\" fill=\"#4fa83a\"/><circle cx=\"148\" cy=\"140\" r=\"5\" fill=\"#4fa83a\"/> <path d=\"M66 70L60 36L82 54L100 28L118 54L140 36L134 70Z\" fill=\"#ffd23f\" stroke=\"#c9971a\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <circle cx=\"100\" cy=\"50\" r=\"6\" fill=\"#ff4d5e\"/> <ellipse cx=\"78\" cy=\"118\" rx=\"14\" ry=\"17\" fill=\"#fff\"/><ellipse cx=\"122\" cy=\"118\" rx=\"14\" ry=\"17\" fill=\"#fff\"/> <circle cx=\"82\" cy=\"122\" r=\"8\" fill=\"#1d1d24\"/><circle cx=\"118\" cy=\"122\" r=\"8\" fill=\"#1d1d24\"/> <path d=\"M62 98l26 10M138 98l-26 10\" stroke=\"#2f6b22\" stroke-width=\"6\" stroke-linecap=\"round\"/> <path d=\"M76 150Q100 168 124 150\" stroke=\"#2f6b22\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>", "golem": "<ellipse cx=\"100\" cy=\"190\" rx=\"70\" ry=\"7\" fill=\"#000\" opacity=\".25\"/> <rect x=\"60\" y=\"150\" width=\"30\" height=\"38\" rx=\"8\" fill=\"#7d868c\"/><rect x=\"110\" y=\"150\" width=\"30\" height=\"38\" rx=\"8\" fill=\"#7d868c\"/> <path d=\"M42 70Q100 46 158 70L166 156Q100 172 34 156Z\" fill=\"#9aa3a9\"/> <path d=\"M26 82Q10 120 22 156\" stroke=\"#7d868c\" stroke-width=\"26\" stroke-linecap=\"round\" fill=\"none\"/> <path d=\"M174 82Q190 120 178 156\" stroke=\"#7d868c\" stroke-width=\"26\" stroke-linecap=\"round\" fill=\"none\"/> <path d=\"M58 30Q100 12 142 30L148 78Q100 90 52 78Z\" fill=\"#b2bbc1\"/> <path d=\"M60 120l18-8 10 14M120 130l16-10M94 150l10-8\" stroke=\"#6b7378\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M54 40Q66 26 84 30M120 26Q140 26 146 44\" stroke=\"#6fbf4a\" stroke-width=\"9\" stroke-linecap=\"round\" fill=\"none\"/> <rect x=\"66\" y=\"46\" width=\"24\" height=\"14\" rx=\"4\" fill=\"#ff4d5e\"/><rect x=\"110\" y=\"46\" width=\"24\" height=\"14\" rx=\"4\" fill=\"#ff4d5e\"/> <rect x=\"72\" y=\"49\" width=\"8\" height=\"8\" rx=\"2\" fill=\"#ffd0d4\"/><rect x=\"116\" y=\"49\" width=\"8\" height=\"8\" rx=\"2\" fill=\"#ffd0d4\"/> <rect x=\"76\" y=\"66\" width=\"48\" height=\"8\" rx=\"4\" fill=\"#4b5459\"/>", "spider": "<ellipse cx=\"100\" cy=\"188\" rx=\"76\" ry=\"7\" fill=\"#000\" opacity=\".25\"/> <g stroke=\"#5d3a94\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M70 110L30 70L12 110M66 124L22 112L8 156M70 136L34 150L28 186M78 146L58 170L62 188\"/> <path d=\"M130 110L170 70L188 110M134 124L178 112L192 156M130 136L166 150L172 186M122 146L142 170L138 188\"/></g> <ellipse cx=\"100\" cy=\"118\" rx=\"46\" ry=\"42\" fill=\"#7a4fc0\"/> <ellipse cx=\"100\" cy=\"66\" rx=\"30\" ry=\"26\" fill=\"#9b6bd6\"/> <path d=\"M80 120Q100 104 120 120Q100 150 80 120Z\" fill=\"#ff4d5e\" opacity=\".85\"/> <circle cx=\"88\" cy=\"62\" r=\"8\" fill=\"#ff4d5e\"/><circle cx=\"112\" cy=\"62\" r=\"8\" fill=\"#ff4d5e\"/> <circle cx=\"96\" cy=\"50\" r=\"4\" fill=\"#ff4d5e\"/><circle cx=\"104\" cy=\"50\" r=\"4\" fill=\"#ff4d5e\"/> <circle cx=\"90\" cy=\"60\" r=\"3\" fill=\"#fff\"/><circle cx=\"114\" cy=\"60\" r=\"3\" fill=\"#fff\"/> <path d=\"M90 82l4 10 4-8M110 82l-4 10-4-8\" fill=\"#fff\"/>", "mega": "<ellipse cx=\"100\" cy=\"192\" rx=\"74\" ry=\"7\" fill=\"#000\" opacity=\".25\"/> <rect x=\"58\" y=\"150\" width=\"32\" height=\"40\" rx=\"8\" fill=\"#2a2a3a\"/><rect x=\"110\" y=\"150\" width=\"32\" height=\"40\" rx=\"8\" fill=\"#2a2a3a\"/> <rect x=\"54\" y=\"180\" width=\"40\" height=\"12\" rx=\"6\" fill=\"#ff7a1a\"/><rect x=\"106\" y=\"180\" width=\"40\" height=\"12\" rx=\"6\" fill=\"#ff7a1a\"/> <rect x=\"46\" y=\"88\" width=\"108\" height=\"72\" rx=\"18\" fill=\"#33334a\"/> <circle cx=\"100\" cy=\"122\" r=\"16\" fill=\"#45d4e6\"/><circle cx=\"100\" cy=\"122\" r=\"8\" fill=\"#c8f6ff\"/> <circle cx=\"38\" cy=\"98\" r=\"20\" fill=\"#ff7a1a\"/><circle cx=\"162\" cy=\"98\" r=\"20\" fill=\"#ff7a1a\"/> <path d=\"M30 112Q20 140 30 162M170 112Q180 140 170 162\" stroke=\"#33334a\" stroke-width=\"18\" stroke-linecap=\"round\" fill=\"none\"/> <rect x=\"56\" y=\"22\" width=\"88\" height=\"66\" rx=\"20\" fill=\"#3d3d58\"/> <path d=\"M62 30L44 4L76 24M138 30L156 4L124 24\" fill=\"#ffd23f\" stroke=\"#c9971a\" stroke-width=\"3\" stroke-linejoin=\"round\"/> <path d=\"M68 46l26 8v8H68zM132 46l-26 8v8h26z\" fill=\"#ff4d5e\"/> <rect x=\"74\" y=\"70\" width=\"52\" height=\"10\" rx=\"3\" fill=\"#1d1d2b\"/> <path d=\"M80 70v10M90 70v10M100 70v10M110 70v10M120 70v10\" stroke=\"#fff\" stroke-width=\"3\"/>"};
+const draw=(el,name,crop)=>{el.innerHTML=`<svg viewBox="${crop||(name==='hero'?'0 0 200 260':'0 0 200 200')}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${name==='hero'?'Crosby':name}">${ART[name]}</svg>`};
+
+/* math */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const BOSSES=[
+ {id:'slime',name:'Slime King',hp:8,desc:'Adding and subtracting up to 100.',reward:40,make(){if(Math.random()<.5){const a=rnd(10,89),b=rnd(5,99-a);return[`${a} + ${b}`,a+b]}const a=rnd(20,99),b=rnd(5,a-5);return[`${a} − ${b}`,a-b]}},
+ {id:'golem',name:'Stone Golem',hp:10,desc:'Times tables. Pick one table to practice, or mix them all.',reward:60,make(){
+  const w=Object.keys(S.weak||{}).filter(k=>!F.table||k.split('x').includes(String(F.table)));
+  if(w.length&&Math.random()<.35){const[a,b]=w[rnd(0,w.length-1)].split('x').map(Number);return Math.random()<.5?[`${a} × ${b}`,a*b,a,b]:[`${b} × ${a}`,a*b,b,a]}
+  const a=F.table||rnd(2,10),b=rnd(1,10);return Math.random()<.5?[`${a} × ${b}`,a*b,a,b]:[`${b} × ${a}`,a*b,b,a]}},
+ {id:'spider',name:'Shadow Spider',hp:10,desc:'Dividing. Think backwards from the times tables.',reward:80,make(){const b=rnd(2,10),c=rnd(2,10);return[`${b*c} ÷ ${b}`,c]}},
+ {id:'mega',name:'MEGA BOSS 3000',hp:15,desc:'Everything, including bigger numbers to 1000. Final boss.',reward:150,make(){const t=rnd(0,3);if(t==0){const a=rnd(100,699),b=rnd(50,299);return[`${a} + ${b}`,a+b]}if(t==1){const a=rnd(200,999),b=rnd(50,a-50);return[`${a} − ${b}`,a-b]}if(t==2){const a=rnd(3,12),b=rnd(3,12);return[`${a} × ${b}`,a*b]}const b=rnd(3,10),c=rnd(3,12);return[`${b*c} ÷ ${b}`,c]}}
+];
+
+/* toast + sound */
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)};
+let ac;const beep=(f,d=.12,type='square')=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=.06;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const tune=fs=>fs.forEach((f,i)=>setTimeout(()=>beep(f,.15),i*120));
+
+/* XP */
+const addXP=(xp,coins=0)=>{const before=Math.floor(S.xp/100);S.xp+=xp;S.coins+=coins;if(Math.floor(S.xp/100)>before){tune([523,659,784,1047]);toast('LEVEL UP! You are now level '+(Math.floor(S.xp/100)+1))}save();stats()};
+const stats=()=>{const lv=Math.floor(S.xp/100)+1,into=S.xp%100;$('lvl').textContent='LV '+lv;$('xpbar').style.width=into+'%';$('xptext').textContent=into+' / 100 XP';$('rank').textContent=RANKS[Math.min(RANKS.length-1,Math.floor((lv-1)/3))];$('coins').textContent=S.coins;$('wins').textContent=Object.values(S.wins).reduce((a,b)=>a+b,0);trophies()};
+
+/* HQ */
+const pickDay=arr=>{const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return arr[n%arr.length]};
+const JOKES=[['Why did the math book look sad?','It had too many problems.'],['What do you call a sleeping dinosaur?','A dino-snore.'],['Why did the foam dart get a gold star?','It always hit the target.'],['What is a skeleton\'s least favorite room?','The living room.'],['Why was 6 afraid of 7?','Because 7 8 9.'],['What do you call a pig that does karate?','A pork chop.'],['Why can\'t you trust stairs?','They are always up to something.'],['How do you make a tissue dance?','Put a little boogie in it.'],['What did the zero say to the eight?','Nice belt.'],['Why did the YouTuber bring a ladder?','To reach new heights of subscribers.'],['What has keys but cannot open locks?','A keyboard.'],['Why do bees have sticky hair?','They use honeycombs.']];
+const VIDS=['Film a 30-second "trailer" for your day with dramatic music.','Make a slow-motion trick shot video. Add a replay.','Edit a jump cut: disappear behind a door and pop out somewhere else.','Make a top 3 countdown of your favorite toys with text on screen.','Film your pet (or a stuffed animal) and add funny voice-over.','Try a speed-up time-lapse of you cleaning your room. Two missions at once!','Make an intro for your channel. Use your CrosBoss3000 name.','Record a mini tutorial: teach someone how to build something.','Film the same shot from 3 angles and cut between them.','Add sound effects to a normal video: every step goes BOING.'];
+const NERF=['Knock down 5 paper cups in under 60 seconds.','Hit a target from 10 big steps away. Then try 15.','Trick shot: bounce a dart off a wall into a box.','Quick draw: grab, aim and hit the target 3 times in a row.','Build a block fort and defend it from a pillow attack.','Hit a moving target: someone swings a paper plate on a string.','Left-hand only challenge: how many hits out of 10?','Make a target with points (10, 25, 50). Beat 200 points.'];
+
+const renderM=()=>{
+ if(S.day!==today()){S.day=today();S.done=[];save()}
+ $('missions').innerHTML=S.missions.map(m=>{const d=S.done.includes(m.id);return `<li><button class="${d?'done':''}" data-m="${m.id}" aria-pressed="${d}"><span class="box">${d?'✓':''}</span><span class="t">${esc(m.n)}</span><small>+10</small></button></li>`}).join('');
+ const n=S.done.filter(id=>S.missions.some(m=>m.id===id)).length;
+ $('mprog').textContent=n===S.missions.length&&n?'ALL MISSIONS COMPLETE, BOSS!':`${n} of ${S.missions.length} done`;
+ $('edit').innerHTML=S.missions.map(m=>`<div><input value="${esc(m.n)}" data-e="${m.id}" maxlength="40" aria-label="Mission name"><button class="x" data-x="${m.id}" aria-label="Remove">✕</button></div>`).join('');
+};
+$('missions').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const id=b.dataset.m;
+ if(S.done.includes(id)){S.done=S.done.filter(x=>x!==id);S.xp=Math.max(0,S.xp-10);beep(220)}
+ else{S.done.push(id);beep(880);addXP(10);if(S.missions.every(m=>S.done.includes(m.id))){S.coins+=25;tune([659,784,1047]);toast('All missions done! +25 coins')}}
+ save();stats();renderM()};
+$('edit').oninput=e=>{const m=S.missions.find(m=>m.id===e.target.dataset.e);if(m){m.n=e.target.value;save();
+ const t=document.querySelector(`[data-m="${m.id}"] .t`);if(t)t.textContent=m.n}};
+$('edit').onclick=e=>{const id=e.target.dataset.x;if(!id)return;S.missions=S.missions.filter(m=>m.id!==id);save();renderM()};
+$('addM').onclick=()=>{const v=$('newM').value.trim();if(!v)return;S.missions.push({id:'m'+Date.now(),n:v});$('newM').value='';save();renderM()};
+$('newM').onkeydown=e=>{if(e.key==='Enter')$('addM').click()};
+
+const hq=()=>{
+ const d=new Date(),h=d.getHours();
+ $('hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Boss.';
+ $('today').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'. Finish your missions to earn XP, then go battle a boss.';
+ const y=d.getFullYear(),t0=new Date(y,d.getMonth(),d.getDate());let b=new Date(y,2,19);if(b<t0)b=new Date(y+1,2,19);
+ const days=Math.round((b-t0)/864e5),age=b.getFullYear()-2018;
+ $('bdays').textContent=days;
+ $('bdayt').textContent=days===0?`HAPPY BIRTHDAY! Crosby is ${age} today!`:`${days===1?'day':'days'} until Crosby turns ${age}`;
+ $('bdate').textContent=b.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ const j=pickDay(JOKES);$('jq').textContent=j[0];$('ja').textContent=j[1];
+ $('vid').textContent=pickDay(VIDS);$('nerf').textContent=pickDay(NERF);
+};
+const trophies=()=>{$('trophies').innerHTML=BOSSES.map(b=>`<div class="tro ${S.wins[b.id]?'':'no'}"><div class="art" data-s="${b.id}"></div><div class="px">${esc(b.name)}</div><div>${S.wins[b.id]?'Beaten ×'+S.wins[b.id]:'Not yet'}</div></div>`).join('');
+ document.querySelectorAll('#trophies .art').forEach(c=>draw(c,c.dataset.s))};
+
+/* tabs */
+const tab=n=>{['hq','battle'].forEach(k=>{$(k).hidden=k!==n;$('t-'+k).setAttribute('aria-selected',k===n)});if(n==='battle')showPick()};
+$('t-hq').onclick=()=>{tab('hq');history.replaceState(null,'',location.pathname+location.search)};
+$('t-battle').onclick=()=>{tab('battle');location.hash='battle'};
+
+/* battle */
+let F=null;
+const showPick=()=>{$('pickView').hidden=false;$('tableView').hidden=true;$('fightView').hidden=true;$('endView').hidden=true;
+ $('pick').innerHTML=BOSSES.map(b=>`<button class="boss" data-b="${b.id}"><div class="art" data-s="${b.id}"></div><b class="px">${b.name}</b><span>${b.desc}</span><em class="px">WIN: +${b.reward} XP · +${Math.round(b.reward/2)} coins${S.wins[b.id]?' · beaten ×'+S.wins[b.id]:''}</em></button>`).join('');
+ document.querySelectorAll('#pick .art').forEach(c=>draw(c,c.dataset.s))};
+$('pick').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;if(b.dataset.b==='golem')return showTables();start(BOSSES.find(x=>x.id===b.dataset.b))};
+const showTables=()=>{$('pickView').hidden=true;$('tableView').hidden=false;S.tw=S.tw||{};
+ $('tables').innerHTML=[2,3,4,5,6,7,8,9,10].map(n=>`<button data-t="${n}">×${n}${S.tw[n]?`<small>★${S.tw[n]}</small>`:''}</button>`).join('')+'<button class="mix" data-t="0">Mix them all</button>';
+ const w=Object.keys(S.weak||{});$('weakNote').textContent=w.length?'Tricky facts the golem remembers: '+w.map(k=>k.replace('x',' × ')).join(', '):''};
+$('tables').onclick=e=>{const b=e.target.closest('[data-t]');if(b)start(BOSSES[1],+b.dataset.t)};
+$('tBack').onclick=showPick;
+const hp=(el,n,max)=>{el.innerHTML=Array.from({length:max},(_,i)=>`<i class="${i<n?'':'off'}"></i>`).join('')};
+const start=(boss,table=0)=>{F={boss,table,bhp:boss.hp,me:5,streak:0,right:0,total:0,lock:false};
+ $('pickView').hidden=true;$('tableView').hidden=true;$('endView').hidden=true;$('fightView').hidden=false;
+ draw($('meC'),'hero');draw($('bossC'),boss.id);$('bossName').textContent=boss.name;tune([392,523]);next()};
+const next=()=>{const[q,a,x,y]=F.boss.make();F.a=a;F.x=x;F.y=y;F.lock=false;
+ const opts=new Set([a]);if(x){[a+y,a-y,a+x,a-x].forEach(v=>{if(v>=0&&opts.size<4&&Math.random()<.7)opts.add(v)})}
+ while(opts.size<4){const d=rnd(1,Math.max(3,Math.round(a*.15)));const v=a+(Math.random()<.5?-d:d);if(v>=0)opts.add(v)}
+ $('q').textContent=q+' = ?';$('ans').innerHTML=[...opts].sort(()=>Math.random()-.5).map(v=>`<button data-v="${v}">${v}</button>`).join('');
+ hp($('bossHp'),F.bhp,F.boss.hp);hp($('meHp'),F.me,5);$('combo').textContent=F.streak>=3?'COMBO ×2!':F.streak?'Streak '+F.streak:''};
+$('ans').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||F.lock)return;F.lock=true;F.total++;
+ const ok=+b.dataset.v===F.a,ar=$('arena');
+ const fk=F.x?[F.x,F.y].sort((m,n)=>m-n).join('x'):null;S.weak=S.weak||{};
+ if(fk){if(ok&&S.weak[fk]){S.weak[fk]--;if(S.weak[fk]<=0)delete S.weak[fk]}if(!ok)S.weak[fk]=2;save()}
+ if(ok){F.right++;F.streak++;const dmg=F.streak>=3?2:1;F.bhp=Math.max(0,F.bhp-dmg);b.classList.add('ok');beep(988,.08);setTimeout(()=>beep(660,.1),80);
+  const d=document.createElement('div');d.className='dart';ar.appendChild(d);
+  setTimeout(()=>{d.remove();$('bossC').classList.remove('shake');void $('bossC').offsetWidth;$('bossC').classList.add('shake');const p=document.createElement('div');p.className='pop px';p.textContent='-'+dmg;ar.appendChild(p);setTimeout(()=>p.remove(),900)},420);
+  $('msg').textContent=dmg>1?'COMBO HIT! Double damage!':['Direct hit!','Boom!','Nice shot, Boss!','Bullseye!'][rnd(0,3)];
+ }else{F.streak=0;F.me--;b.classList.add('bad');[...$('ans').children].forEach(x=>{if(+x.dataset.v===F.a)x.classList.add('ok')});beep(140,.25,'sawtooth');
+  $('meC').classList.remove('shake');void $('meC').offsetWidth;$('meC').classList.add('shake');
+  $('msg').textContent=F.x&&F.x<=10?`Ouch! ${F.x} × ${F.y} means ${F.x} groups of ${F.y}: `+Array.from({length:F.x},(_,i)=>(i+1)*F.y).join(', ')+` → ${F.a}`:`Ouch! The answer was ${F.a}.`}
+ hp($('bossHp'),F.bhp,F.boss.hp);hp($('meHp'),F.me,5);
+ setTimeout(()=>{if(F.bhp<=0)end(true);else if(F.me<=0)end(false);else next()},ok?750:(F.x?3800:1700))};
+$('flee').onclick=showPick;
+const end=win=>{const b=F.boss,acc=Math.round(F.right/F.total*100);$('fightView').hidden=true;const v=$('endView');v.hidden=false;
+ if(win){S.wins[b.id]=(S.wins[b.id]||0)+1;if(F.table){S.tw=S.tw||{};S.tw[F.table]=(S.tw[F.table]||0)+1}addXP(b.reward,Math.round(b.reward/2));tune([523,659,784,1047,784,1047]);
+  v.innerHTML=`<div class="art" id="endC" style="width:110px;margin:0 auto;filter:grayscale(1) opacity(.6) rotate(8deg)"></div><h2 class="px">VICTORY!</h2><p>You defeated ${b.name}!<br>+${b.reward} XP · +${Math.round(b.reward/2)} coins · ${acc}% correct</p>`}
+ else{addXP(10);tune([392,330,262]);
+  v.innerHTML=`<div class="art" id="endC" style="width:110px;margin:0 auto"></div><h2 class="px">So close!</h2><p>${b.name} had ${F.bhp} HP left. You still earned +10 XP for training.<br>Every boss gets easier the more you practice.</p>`}
+ v.innerHTML+=`<div class="row"><button class="btn" id="again">Battle again</button><button class="btn g" id="back">Pick a boss</button></div>`;
+ draw($('endC'),b.id);$('again').onclick=()=>start(b);$('back').onclick=showPick};
+
+/* boot */
+const drawHero=()=>{draw($('heroC'),'hero');draw($('logoC'),'hero','40 22 120 130')};
+drawHero();renderM();hq();stats();
+if(location.hash==='#battle')tab('battle');
+addEventListener('hashchange',()=>tab(location.hash==='#battle'?'battle':'hq'));
+/* optional sync across devices */
+(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db');if(!db)return;const ref=db.doc('state/crosboss');
+ const snap=await ref.get();if(snap.exists){const r=snap.data();if((r.xp||0)>=S.xp){S=Object.assign({},S,JSON.parse(JSON.stringify(r)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderM();stats();drawHero()}}
+ dbDoc=ref;if(!snap.exists||(snap.data().xp||0)<S.xp)save()}catch(e){}})();
+}
+</script>
+</body>
+</html>
