@@ -54,7 +54,7 @@ main{padding-top:20px}
 .box{width:26px;height:26px;flex:none;border-radius:8px;background:#0a1d20;border:3px solid var(--dim);display:grid;place-items:center;color:#000;font-size:16px}
 .done .box{background:var(--xp);border-color:var(--xp)}
 .done{opacity:.75}.done .t{text-decoration:line-through}
-.missions small{margin-left:auto;color:var(--xp);font-size:15px;font-family:Fredoka,Nunito,sans-serif;font-weight:700}
+.missions small{margin-left:auto;white-space:nowrap;flex:none;color:var(--xp);font-size:15px;font-family:Fredoka,Nunito,sans-serif;font-weight:700}
 .prog{font-size:15px;color:var(--dim);margin:12px 0 0}
 .daily p{margin:0;font-size:18px;font-weight:800}
 .daily .a{color:var(--dim);margin-top:8px;font-weight:600}
@@ -133,6 +133,16 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
 .step{font-size:13px;color:var(--dim);font-weight:800}
 .tipbtns{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
 .skip{position:absolute;top:10px;right:14px;background:none;color:var(--dim);font-weight:800;min-height:36px;font-size:14px}
+.patch .ptime{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.patch .ptime .px{font-size:clamp(40px,9vw,56px);color:var(--ink);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+#pS{color:var(--dim);font-weight:800}.patch.on #pS{color:var(--xp)}
+.pbar{position:relative;height:22px;border-radius:99px;background:#0a1d20;margin:14px 0 6px}
+.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--hot);transition:width .5s}
+.patch.goal .pbar i{background:var(--xp)}.patch.max .pbar i{background:var(--gold)}
+.pbar b{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.plab{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);font-weight:800}
+.pmsg{font-weight:800;margin:14px 0}.pbtn{width:100%;font-size:18px!important;min-height:58px}
+.patch.on .pbtn{background:var(--panel2);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#000;border:0;border-radius:20px;padding:14px 18px;font-size:16px;z-index:9;display:none;text-align:center;max-width:90vw}
 .note{color:var(--dim);font-size:19px;margin-top:20px}
 [hidden]{display:none!important}
@@ -180,6 +190,15 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
     <p class="prog px" id="mprog"></p>
    </div>
 
+   <div class="card patch">
+    <h2 class="px">Eyepatch timer</h2>
+    <div class="ptime"><span class="px" id="pT">0:00</span><span id="pS">Patch is off</span></div>
+    <div class="pbar"><i id="pB"></i><b style="left:50%"></b><b style="left:100%"></b></div>
+    <div class="plab"><span>0</span><span>2 hours: goal</span><span>4 hours: max</span></div>
+    <p id="pMsg2" class="pmsg">Put your patch on, then tap the button. Keep it on for at least 2 hours.</p>
+    <button class="btn pbtn" id="pBtn">Patch ON</button>
+   </div>
+
    <div class="card">
     <h2 class="px">Birthday countdown</h2>
     <div class="bday"><span class="n px" id="bdays">0</span><span id="bdayt">days until Crosby turns 9</span></div>
@@ -223,6 +242,8 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
     <h3>Shop rewards</h3>
     <div class="edit" id="redit"></div>
     <div class="edit"><div><input id="newR" placeholder="New reward, e.g. Ice cream trip" maxlength="40"><input id="newRc" type="number" min="1" max="9999" value="50" aria-label="Price in coins" class="num"><button class="btn" id="addR">Add</button></div></div>
+    <h3>Eyepatch time today</h3>
+    <div class="edit"><div><button class="btn g" id="pm15">− 15 min</button><button class="btn g" id="pp15">+ 15 min</button><button class="btn g" id="pp60">+ 1 hour</button></div></div>
     <h3>Coins</h3>
     <div class="edit"><div><input id="adj" type="number" value="10" aria-label="Coins to give or take" class="num"><button class="btn" id="give">Give</button><button class="btn g" id="take">Take</button></div></div>
     <div class="row" style="justify-content:flex-start"><button class="btn g" id="pChange">Change PIN</button><button class="btn" id="pLock">Lock</button></div>
@@ -280,13 +301,14 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
 {
 const $=id=>document.getElementById(id);
 const KEY='crosboss3000';
-const DEF_M=['Make your bed','Brush teeth (morning)','Get dressed','Homework done','Read for 20 minutes','Tidy your room','Brush teeth (night)'];
+const DEF_M=['Make your bed','Brush teeth (morning)','Get dressed','Wear eyepatch (2–4 hours)','Read for 20 minutes','Tidy your room','Brush teeth (night)'];
 const RANKS=['Rookie','Block Builder','Dart Sniper','Video Pro','Redstone Brain','Legend','Mega Boss','CrosBoss3000'];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const DEF_R=[['15 min extra screen time',50],['Pick what\'s for dinner',80],['Stay up 15 min later',60],['Pick the family movie',70],['Dessert of your choice',40],['Blaster battle with a parent',30],['Pick a weekend adventure',150]];
 let S={xp:0,coins:0,wins:{},missions:DEF_M.map((n,i)=>({id:'m'+i,n})),day:'',done:[],rewards:DEF_R.map(([n,c],i)=>({id:'r'+i,n,c})),reqs:[],pin:'',bonusDay:''};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
 S.rewards=S.rewards||DEF_R.map(([n,c],i)=>({id:'r'+i,n,c}));S.reqs=S.reqs||[];
+if(!S.mig1){S.mig1=1;const h=S.missions.find(m=>m.n==='Homework done');if(h)h.n='Wear eyepatch (2–4 hours)';else if(!S.missions.some(m=>/eye ?patch/i.test(m.n)))S.missions.splice(3,0,{id:'mEye',n:'Wear eyepatch (2–4 hours)'})}
 let dbDoc=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(dbDoc)dbDoc.set(JSON.parse(JSON.stringify(S))).catch(()=>{})};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -383,6 +405,7 @@ $('give').onclick=()=>adj(1);$('take').onclick=()=>adj(-1);
 const TOUR=[
  {sel:'.hero',t:'Welcome, Boss!',p:'This is CrosBoss3000, your own app. Let me show you around. Tap Next.',tab:'hq',art:'hero'},
  {sel:'#missions',t:'Daily missions',p:'Tap a mission when you finish it in real life. Each one gives you 10 XP and 2 coins. Do them all for a 25 coin bonus! They reset every morning.',tab:'hq',art:'hero'},
+ {sel:'.patch',t:'Eyepatch timer',p:'Tap Patch ON when you put your eyepatch on, and Patch OFF when it comes off. It keeps counting even if you close the app. At 2 hours your mission checks itself off!',tab:'hq',art:'hero'},
  {sel:'.lvl',t:'Level up',p:'XP fills this bar. Every 100 XP you level up and earn a new rank. Can you reach CrosBoss3000 rank?',tab:'hq',art:'hero'},
  {sel:'.stats',t:'Coins and trophies',p:'Your coins and how many bosses you have beaten show up here.',tab:'hq',art:'hero'},
  {sel:'#shop',t:'Coin shop',p:'Spend coins on real rewards like screen time or picking dinner. After you buy, show a parent so they can say OK.',tab:'hq',art:'hero'},
@@ -410,6 +433,27 @@ $('tBackB').onclick=()=>{if(ti){ti--;showStep()}};
 $('tSkip').onclick=endTour;$('helpB').onclick=startTour;
 addEventListener('resize',()=>{if(!$('tour').hidden)place()});addEventListener('scroll',()=>{if(!$('tour').hidden)place()},{passive:true});
 addEventListener('keydown',e=>{if($('tour').hidden)return;if(e.key==='ArrowRight')$('tNext').click();else if(e.key==='ArrowLeft')$('tBackB').click();else if(e.key==='Escape')endTour()});
+
+/* eyepatch timer */
+const GOAL=2*3600e3,MAX=4*3600e3;
+const pNow=()=>{const P=S.patch;return P.ms+(P.on?Date.now()-P.on:0)};
+const pDay=()=>{S.patch=S.patch||{day:today(),ms:0,on:null};if(S.patch.day!==today()){const was=S.patch.on;const d=new Date();d.setHours(0,0,0,0);S.patch={day:today(),ms:0,on:was?Math.max(was,d.getTime()):null};save()}};
+const eyeMission=()=>S.missions.find(m=>/eye ?patch/i.test(m.n));
+let pAlarm=0;
+const pTick=()=>{pDay();const P=S.patch;let t=pNow();
+ if(P.on&&t>=MAX){P.ms=MAX;P.on=null;t=MAX;save();if(!pAlarm){pAlarm=1;tune([880,660,880,660,880]);toast('4 hours! Time to take your patch off.')}}
+ const h=Math.floor(t/3600e3),m=Math.floor(t%3600e3/60e3);$('pT').textContent=h+':'+String(m).padStart(2,'0');
+ $('pB').style.width=Math.min(100,t/MAX*100)+'%';
+ const c=document.querySelector('.patch');c.classList.toggle('on',!!P.on);c.classList.toggle('goal',t>=GOAL);c.classList.toggle('max',t>=MAX);
+ $('pS').textContent=P.on?'Patch is ON':'Patch is off';
+ $('pBtn').textContent=P.on?'Patch OFF':(t>=MAX?'All done for today':'Patch ON');$('pBtn').disabled=!P.on&&t>=MAX;
+ const left=GOAL-t;
+ $('pMsg2').textContent=t>=MAX?'4 hours done. Take it off. Great job, Boss!':t>=GOAL?(P.on?'Goal reached! You can take it off any time now. Stop by 4 hours.':'Goal reached today. Awesome!'):P.on?`Keep it on! ${Math.ceil(left/60e3)} minutes to go.`:(t?`${Math.ceil(left/60e3)} more minutes to reach your goal. Tap the button when it's back on.`:'Put your patch on, then tap the button. Keep it on for at least 2 hours.');
+ const em=eyeMission();if(em&&t>=GOAL&&!S.done.includes(em.id)&&S.day===today()){S.done.push(em.id);addXP(10,2);if(S.bonusDay!==today()&&S.missions.every(m=>S.done.includes(m.id))){S.bonusDay=today();S.coins+=25}save();renderM();stats();tune([659,784,1047]);toast('2 hours of eyepatch! Mission complete!')}};
+$('pBtn').onclick=()=>{pDay();const P=S.patch;if(P.on){P.ms+=Date.now()-P.on;P.on=null;beep(440)}else{if(pNow()>=MAX)return;P.on=Date.now();pAlarm=0;beep(880)}save();pTick()};
+const pAdj=d=>{pDay();const P=S.patch;if(P.on){P.ms+=Date.now()-P.on;P.on=Date.now()}P.ms=Math.max(0,Math.min(MAX,P.ms+d));save();pTick();toast('Eyepatch time today: '+$('pT').textContent)};
+$('pm15').onclick=()=>pAdj(-15*60e3);$('pp15').onclick=()=>pAdj(15*60e3);$('pp60').onclick=()=>pAdj(60*60e3);
+setInterval(pTick,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pTick()});
 
 const hq=()=>{
  const d=new Date(),h=d.getHours();
@@ -475,7 +519,7 @@ const end=win=>{const b=F.boss,acc=Math.round(F.right/F.total*100);$('fightView'
 
 /* boot */
 const drawHero=()=>{draw($('heroC'),'hero');draw($('logoC'),'hero','40 22 120 130')};
-drawHero();renderM();hq();stats();
+drawHero();renderM();hq();stats();pTick();
 if(location.hash==='#battle')tab('battle');
 if(!S.toured&&!S.xp)setTimeout(startTour,600);
 addEventListener('hashchange',()=>tab(location.hash==='#battle'?'battle':'hq'));
