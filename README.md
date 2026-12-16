@@ -1,4 +1,4 @@
-# CrosBoss3000
+# CrosBoss
 
 Crosby's own app: a daily mission checklist with XP and coins (HQ), and a math boss battle game with times-table practice.
 
