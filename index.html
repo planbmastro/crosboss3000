@@ -163,6 +163,24 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
 .step{font-size:13px;color:var(--dim);font-weight:800}
 .tipbtns{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
 .skip{position:absolute;top:10px;right:14px;background:none;color:var(--dim);font-weight:800;min-height:36px;font-size:14px}
+.intro{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse 90% 45% at 50% 108%,#5fbf4a 0 60%,transparent 61%),linear-gradient(#1d5e7a,#2d8a8f 75%,#3f9e5a 75%);display:grid;grid-template-rows:1fr auto;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow:auto}
+.iskip{position:absolute;top:14px;right:16px;background:rgba(0,0,0,.25);color:#fff;border-radius:99px;padding:8px 14px;font-weight:800;min-height:40px;z-index:2}
+.islide{display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;max-width:760px;margin:0 auto;width:100%;animation:iin .45s ease-out}
+@keyframes iin{from{opacity:0;transform:translateY(16px)}}
+.islide .host{width:min(200px,42vw);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.bubble{background:#fff;color:#14213d;border-radius:26px;padding:16px 22px;max-width:620px;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.bubble:before{content:"";position:absolute;left:50%;top:-14px;margin-left:-14px;border:14px solid transparent;border-top:0;border-bottom-color:#fff}
+.bubble h2{margin:0 0 6px;font:700 clamp(26px,5.5vw,42px)/1.1 Fredoka,sans-serif;color:#e0600a}
+.bubble p{margin:0;font-size:clamp(17px,2.6vw,21px);line-height:1.45}
+.irow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:flex-end}
+.irow .art{width:min(96px,20vw)}
+.ichip{background:rgba(0,0,0,.28);color:#fff;border-radius:16px;padding:10px 14px;font-weight:800;display:flex;gap:8px;align-items:center}
+.ichip .box{background:var(--xp);border-color:var(--xp);color:#000}
+.iname{font:700 24px Fredoka,sans-serif;padding:12px 16px;border-radius:16px;border:0;width:min(320px,100%);text-align:center;background:#fff;color:#14213d;margin-top:10px}
+.ifoot{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:760px;margin:12px auto 0;width:100%}
+.idots{display:flex;gap:8px}.idots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.4)}.idots i.on{background:#fff;width:28px;border-radius:99px}
+.ibtns{display:flex;gap:10px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#000;border:0;border-radius:20px;padding:14px 18px;font-size:16px;z-index:9;display:none;text-align:center;max-width:90vw}
 .note{color:var(--dim);font-size:19px;margin-top:20px}
 [hidden]{display:none!important}
@@ -313,6 +331,15 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
  </section>
 </main>
 <div class="toast px" id="toast"></div>
+<div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-label="Welcome">
+ <button class="iskip" id="iSkip">Skip intro</button>
+ <div class="islide" id="iSlide"></div>
+ <div class="ifoot"><div class="idots" id="iDots"></div><div class="ibtns"><button class="btn g" id="iBack">Back</button><button class="btn" id="iNext">Next</button></div></div>
+</div>
+<div class="pinbg" id="helpSheet" hidden><div class="pinbox" role="dialog" aria-modal="true" aria-labelledby="hsT">
+ <h2 class="px" id="hsT">Need help?</h2>
+ <div style="display:grid;gap:10px;margin-top:10px"><button class="btn" id="hsIntro">Watch the intro</button><button class="btn" id="hsTour">Show me around</button><button class="btn g" id="hsX">Close</button></div>
+</div></div>
 <div class="tour" id="tour" hidden>
  <div class="spot" id="spot"></div>
  <div class="tip" role="dialog" aria-live="polite" aria-labelledby="tipT">
@@ -506,7 +533,7 @@ const TOUR=[
  {sel:'#pick .boss',t:'How to win',p:'Tap the right answer to blast the boss. Get 3 right in a row for a COMBO and double damage! Wrong answers show you how to work it out, so you get better every time.',tab:'battle',art:'slime'},
  {sel:'#arcade',t:'Arcade',p:'Speed Run: answer as many as you can in 60 seconds. Endless Tower: climb as high as you can. Try to beat your best!',tab:'battle',art:'clock'},
  {sel:'#trophies',t:'Trophy room',p:'Every boss you beat shows up here with its stars. Get all 35 stars!',tab:'hq',art:'spider'},
- {sel:'#helpB',t:'You\'re ready, Boss!',p:'Tap this ? any time to see this tour again. Now go finish a mission or battle a boss!',tab:'hq',art:'hero'}];
+ {sel:'#helpB',t:'You\'re ready, Boss!',p:'Tap this ? any time to watch the intro or see this tour again. Now go finish a mission or battle a boss!',tab:'hq',art:'hero'}];
 let ti=0;
 const place=()=>{const st=TOUR[ti],sp=$('spot'),tip=document.querySelector('.tip');
  const el=st.sel&&document.querySelector(st.sel);
@@ -523,7 +550,7 @@ const startTour=()=>{ti=0;$('tour').hidden=false;showStep();$('tNext').focus()};
 const endTour=()=>{$('tour').hidden=true;S.toured=1;save();tab('hq');scrollTo(0,0)};
 $('tNext').onclick=()=>{if(ti<TOUR.length-1){ti++;showStep()}else{endTour();tune([523,659,784,1047])}};
 $('tBackB').onclick=()=>{if(ti){ti--;showStep()}};
-$('tSkip').onclick=endTour;$('helpB').onclick=startTour;
+$('tSkip').onclick=endTour;$('helpB').onclick=()=>{$('helpSheet').hidden=false;$('hsIntro').focus()};
 addEventListener('resize',()=>{if(!$('tour').hidden)place()});addEventListener('scroll',()=>{if(!$('tour').hidden)place()},{passive:true});
 addEventListener('keydown',e=>{if($('tour').hidden)return;if(e.key==='ArrowRight')$('tNext').click();else if(e.key==='ArrowLeft')$('tBackB').click();else if(e.key==='Escape')endTour()});
 
@@ -540,9 +567,38 @@ const season2=()=>{const z=S.season2;if(!z||z.seen)return;
  const d=document.createElement('div');d.className='s2';d.innerHTML=`<div class="s2box" role="dialog" aria-modal="true"><div class="art" id="s2art" style="width:110px;margin:0 auto"></div><h2 class="px">Season 2!</h2><p>You crushed Season 1, Boss. The bosses got way harder, there are 3 new bosses, and 2 new arcade games.</p><ul><li>Everyone starts fresh: <b>Level 1, 0 coins, 0 stars</b></li><li>Every boss now has <b>5 levels</b>. Can you get all 35 stars?</li><li>Already did some missions today? <b>Check them off again</b> to earn your first coins!</li></ul><button class="btn" id="s2go" style="width:100%">Let's go!</button></div>`;
  document.body.appendChild(d);draw($('s2art'),'mega');tune([523,659,784,1047]);$('s2go').onclick=()=>{z.seen=1;save();d.hidden=true};$('s2go').focus()};
 
+/* intro: the host (the kid who made the app) welcomes new players. Change HOST for another kid's copy. */
+const HOST={name:'Crosby',app:'CrosBoss3000'};
+const INTRO=[
+ {art:()=>`<div class="art host" data-s="hero"></div>`,t:`Hi, I'm ${HOST.name}!`,p:`And this is my app, <b>${HOST.app}</b>. I made it to help kids get stuff done, get WAY better at math, and have fun doing it. Let me show you!`},
+ {art:()=>`<div class="irow"><div class="ichip"><span class="box">✓</span>Make your bed</div><div class="ichip"><span class="box">✓</span>Read for 20 minutes</div><div class="ichip">⭐ Level up!</div></div>`,t:'Be the boss of your day',p:'Check off your daily missions to earn XP and coins. Every 100 XP you level up and unlock a cooler rank. Can you reach the top rank?'},
+ {art:()=>`<div class="irow">${['slime','golem','ninja','phantom','mega'].map(id=>`<div class="art" data-s="${id}"></div>`).join('')}</div>`,t:'Battle math bosses',p:'Every boss uses a different kind of math, and each one has 5 levels. Start with the Skill Check so the bosses are just right for you. Not too easy, not too hard.'},
+ {art:()=>`<div class="irow"><div class="ichip"><span class="coin"></span>Extra screen time</div><div class="ichip"><span class="coin"></span>Pick dinner</div><div class="ichip"><span class="coin"></span>Pick the movie</div></div>`,t:'Earn real rewards',p:'Spend your coins in the shop on real stuff. A grown-up says OK, and it is yours. So the more you do, the more you get!'},
+ {art:()=>`<div class="art host" data-s="hero"></div>`,t:'Make it your own',p:'This app is YOURS now. Your grown-up can set your own missions and rewards. What should the app call you?',name:1},
+ {art:()=>`<div class="irow"><div class="art" data-s="hero" style="width:min(150px,32vw)"></div><div class="art" data-s="mega" style="width:min(120px,26vw)"></div></div>`,t:()=>`Ready, ${S.name||'Boss'}?`,p:'Tap the orange ? button any time to watch this again or get a tour. Now let\'s go be the boss!',last:1}];
+let ii=0;
+const iShow=()=>{const sl=INTRO[ii],t=typeof sl.t==='function'?sl.t():sl.t;
+ $('iSlide').innerHTML=`${sl.art()}<div class="bubble"><h2>${esc(t)}</h2><p>${sl.p}</p>${sl.name?`<input class="iname" id="iName" maxlength="16" placeholder="Your name" aria-label="Your name" value="${esc(S.name||'')}">`:''}</div>`;
+ $('iSlide').style.animation='none';void $('iSlide').offsetWidth;$('iSlide').style.animation='';
+ document.querySelectorAll('#iSlide .art').forEach(a=>draw(a,a.dataset.s));
+ $('iDots').innerHTML=INTRO.map((_,k)=>`<i class="${k===ii?'on':''}"></i>`).join('');
+ $('iBack').style.visibility=ii?'visible':'hidden';$('iNext').textContent=sl.last?"Let's go!":'Next';$('iSkip').hidden=!!sl.last;
+ const nm=$('iName');if(nm){nm.oninput=()=>{S.name=nm.value.trim().slice(0,16);save();greet()};nm.onkeydown=e=>{if(e.key==='Enter')$('iNext').click()}}
+ beep(ii?660:523,.08)};
+const startIntro=()=>{ii=0;$('intro').hidden=false;iShow();$('iNext').focus()};
+const endIntro=()=>{$('intro').hidden=true;const first=!S.introSeen;S.introSeen=1;save();greet();if(first){if(!S.toured)setTimeout(startTour,400);else season2()}};
+$('iNext').onclick=()=>{if(ii<INTRO.length-1){ii++;iShow()}else{tune([523,659,784,1047]);endIntro()}};
+$('iBack').onclick=()=>{if(ii){ii--;iShow()}};
+$('iSkip').onclick=endIntro;
+addEventListener('keydown',e=>{if($('intro').hidden||e.target.id==='iName')return;if(e.key==='ArrowRight')$('iNext').click();else if(e.key==='ArrowLeft')$('iBack').click();else if(e.key==='Escape')endIntro()});
+const greet=()=>{const h=new Date().getHours();$('hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+(S.name||'Boss')+'.'};
+$('hsIntro').onclick=()=>{$('helpSheet').hidden=true;startIntro()};
+$('hsTour').onclick=()=>{$('helpSheet').hidden=true;startTour()};
+$('hsX').onclick=()=>{$('helpSheet').hidden=true};
+
 const hq=()=>{
  const d=new Date(),h=d.getHours();
- $('hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Boss.';
+ greet();
  $('today').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'. Finish your missions to earn XP, then go battle a boss.';
  const y=d.getFullYear(),t0=new Date(y,d.getMonth(),d.getDate());let b=new Date(y,2,19);if(b<t0)b=new Date(y+1,2,19);
  const days=Math.round((b-t0)/864e5),age=b.getFullYear()-2018;
@@ -686,8 +742,8 @@ window.CB={GEN,get F(){return F},get TS(){return TS}};
 const drawHero=()=>{draw($('heroC'),'hero');draw($('logoC'),'hero','40 22 120 130')};
 drawHero();renderM();hq();stats();
 if(location.hash==='#battle')tab('battle');
-if(!S.toured&&!S.xp)setTimeout(startTour,600);
-season2();
+if(!S.introSeen)setTimeout(startIntro,300);
+else{if(!S.toured&&!S.xp)setTimeout(startTour,600);season2()}
 addEventListener('hashchange',()=>tab(location.hash==='#battle'?'battle':'hq'));
 /* optional sync across devices */
 (async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db');if(!db)return;const ref=db.doc('state/crosboss');
