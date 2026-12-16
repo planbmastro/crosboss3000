@@ -123,6 +123,16 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
 .dots{display:flex;gap:14px;justify-content:center;margin:6px 0 16px}.dots i{width:16px;height:16px;border-radius:50%;border:3px solid var(--dim)}.dots i.on{background:var(--gold);border-color:var(--gold)}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button{background:var(--panel2);border-radius:16px;min-height:60px;font:700 24px Fredoka,sans-serif}
 .shake2{animation:sh .35s}
+.help{width:44px;justify-content:center;font-size:20px!important;background:var(--hot)!important;color:#000}
+.tour{position:fixed;inset:0;z-index:30}
+.spot{position:fixed;border-radius:20px;box-shadow:0 0 0 9999px rgba(0,0,0,.72),0 0 0 4px var(--gold);transition:all .35s;pointer-events:none}
+.tip{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--panel);border-radius:24px;padding:18px;display:grid;grid-template-columns:76px 1fr;gap:6px 14px;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+.tip.top{bottom:auto;top:16px}
+.tipart{width:76px;align-self:start}
+.tip h2{margin:0 0 4px;font-size:22px;color:var(--gold)}.tip p{margin:0;font-size:17px}
+.step{font-size:13px;color:var(--dim);font-weight:800}
+.tipbtns{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.skip{position:absolute;top:10px;right:14px;background:none;color:var(--dim);font-weight:800;min-height:36px;font-size:14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#000;border:0;border-radius:20px;padding:14px 18px;font-size:16px;z-index:9;display:none;text-align:center;max-width:90vw}
 .note{color:var(--dim);font-size:19px;margin-top:20px}
 [hidden]{display:none!important}
@@ -138,6 +148,7 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
    <div class="stats">
     <div class="chip px"><span class="coin"></span><span id="coins">0</span></div>
     <div class="chip px">🏆<span id="wins">0</span></div>
+    <button class="chip px help" id="helpB" aria-label="How to use the app">?</button>
    </div>
   </div>
   <div class="lvl">
@@ -249,6 +260,15 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
  </section>
 </main>
 <div class="toast px" id="toast"></div>
+<div class="tour" id="tour" hidden>
+ <div class="spot" id="spot"></div>
+ <div class="tip" role="dialog" aria-live="polite" aria-labelledby="tipT">
+  <div class="tipart art" id="tipArt"></div>
+  <div><div class="step" id="tipN"></div><h2 class="px" id="tipT"></h2><p id="tipP"></p></div>
+  <div class="tipbtns"><button class="btn g" id="tBackB">Back</button><button class="btn" id="tNext">Next</button></div>
+  <button class="skip" id="tSkip">Skip tour</button>
+ </div>
+</div>
 <div class="pinbg" id="pinbg" hidden><div class="pinbox" role="dialog" aria-modal="true" aria-labelledby="pinT">
  <h2 class="px" id="pinT">Parent PIN</h2><p class="sub" id="pinS"></p>
  <div class="dots" id="dots"></div>
@@ -359,6 +379,38 @@ $('pend').onclick=e=>{const q=S.reqs.find(x=>x.id===(e.target.dataset.ok||e.targ
 const adj=sign=>{const n=Math.max(0,Math.min(9999,parseInt($('adj').value)||0));S.coins=Math.max(0,S.coins+sign*n);save();stats();renderShop();toast((sign>0?'Gave ':'Took ')+n+' coins')};
 $('give').onclick=()=>adj(1);$('take').onclick=()=>adj(-1);
 
+/* tutorial */
+const TOUR=[
+ {sel:'.hero',t:'Welcome, Boss!',p:'This is CrosBoss3000, your own app. Let me show you around. Tap Next.',tab:'hq',art:'hero'},
+ {sel:'#missions',t:'Daily missions',p:'Tap a mission when you finish it in real life. Each one gives you 10 XP and 2 coins. Do them all for a 25 coin bonus! They reset every morning.',tab:'hq',art:'hero'},
+ {sel:'.lvl',t:'Level up',p:'XP fills this bar. Every 100 XP you level up and earn a new rank. Can you reach CrosBoss3000 rank?',tab:'hq',art:'hero'},
+ {sel:'.stats',t:'Coins and trophies',p:'Your coins and how many bosses you have beaten show up here.',tab:'hq',art:'hero'},
+ {sel:'#shop',t:'Coin shop',p:'Spend coins on real rewards like screen time or picking dinner. After you buy, show a parent so they can say OK.',tab:'hq',art:'hero'},
+ {sel:'#t-battle',t:'Boss Battle',p:'This is where you fight bosses with math. Let\'s look!',tab:'hq',art:'mega'},
+ {sel:'#pick',t:'Pick a boss',p:'Each boss uses different math. The Stone Golem is for times tables. You can pick just one table to practice.',tab:'battle',art:'golem'},
+ {sel:'#pick .boss',t:'How to win',p:'Tap the right answer to blast the boss. Get 3 right in a row for a COMBO and double damage! Wrong answers show you how to work it out, so you get better every time.',tab:'battle',art:'slime'},
+ {sel:'#trophies',t:'Trophy room',p:'Every boss you beat shows up here. Collect them all!',tab:'hq',art:'spider'},
+ {sel:'#helpB',t:'You\'re ready, Boss!',p:'Tap this ? any time to see this tour again. Now go finish a mission or battle a boss!',tab:'hq',art:'hero'}];
+let ti=0;
+const place=()=>{const st=TOUR[ti],sp=$('spot'),tip=document.querySelector('.tip');
+ const el=st.sel&&document.querySelector(st.sel);
+ if(!el){sp.style.cssText='left:50%;top:40%;width:0;height:0;box-shadow:0 0 0 9999px rgba(0,0,0,.72)';tip.classList.remove('top');return}
+ const b=el.getBoundingClientRect(),pad=8;sp.style.cssText=`left:${b.left-pad}px;top:${b.top-pad}px;width:${b.width+pad*2}px;height:${b.height+pad*2}px`;
+ tip.classList.toggle('top',b.top+b.height/2>innerHeight*.5)};
+const showStep=()=>{const st=TOUR[ti];tab(st.tab);
+ $('tipN').textContent=`Step ${ti+1} of ${TOUR.length}`;$('tipT').textContent=st.t;$('tipP').textContent=st.p;draw($('tipArt'),st.art);
+ $('tBackB').style.visibility=ti?'visible':'hidden';$('tNext').textContent=ti===TOUR.length-1?'Let\'s go!':'Next';
+ const el=st.sel&&document.querySelector(st.sel);
+ if(el){const b=el.getBoundingClientRect();if(b.top<80||b.bottom>innerHeight-220)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else scrollTo(0,0);
+ place();setTimeout(place,450);beep(700,.06)};
+const startTour=()=>{ti=0;$('tour').hidden=false;showStep();$('tNext').focus()};
+const endTour=()=>{$('tour').hidden=true;S.toured=1;save();tab('hq');scrollTo(0,0)};
+$('tNext').onclick=()=>{if(ti<TOUR.length-1){ti++;showStep()}else{endTour();tune([523,659,784,1047])}};
+$('tBackB').onclick=()=>{if(ti){ti--;showStep()}};
+$('tSkip').onclick=endTour;$('helpB').onclick=startTour;
+addEventListener('resize',()=>{if(!$('tour').hidden)place()});addEventListener('scroll',()=>{if(!$('tour').hidden)place()},{passive:true});
+addEventListener('keydown',e=>{if($('tour').hidden)return;if(e.key==='ArrowRight')$('tNext').click();else if(e.key==='ArrowLeft')$('tBackB').click();else if(e.key==='Escape')endTour()});
+
 const hq=()=>{
  const d=new Date(),h=d.getHours();
  $('hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Boss.';
@@ -425,6 +477,7 @@ const end=win=>{const b=F.boss,acc=Math.round(F.right/F.total*100);$('fightView'
 const drawHero=()=>{draw($('heroC'),'hero');draw($('logoC'),'hero','40 22 120 130')};
 drawHero();renderM();hq();stats();
 if(location.hash==='#battle')tab('battle');
+if(!S.toured&&!S.xp)setTimeout(startTour,600);
 addEventListener('hashchange',()=>tab(location.hash==='#battle'?'battle':'hq'));
 /* optional sync across devices */
 (async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db');if(!db)return;const ref=db.doc('state/crosboss');
