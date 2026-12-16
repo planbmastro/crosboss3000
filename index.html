@@ -107,6 +107,22 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
 .end h2{font-size:clamp(18px,5vw,30px);color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.35)}
 .end p{font-size:18px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.sub{color:var(--dim);margin:0 0 14px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.rw{background:var(--panel2);border-radius:16px;padding:14px;display:grid;gap:10px;align-content:space-between}
+.rw b{font-size:17px}.rw .price{display:flex;gap:6px;align-items:center;color:var(--gold);font-family:Fredoka,sans-serif;font-weight:700;font-size:18px}
+.rw button{background:var(--gold);color:#000;border-radius:12px;min-height:44px;font-family:Fredoka,sans-serif;font-weight:700;font-size:16px}
+.rw button:disabled{background:#0a1d20;color:var(--dim);cursor:not-allowed}
+.req{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#0b2023;border-radius:14px;padding:10px 12px;margin-top:8px}
+.req span{flex:1 1 160px}.req em{font-style:normal;font-size:14px;color:var(--dim)}
+.req .ok{color:var(--xp)}.req .no{color:var(--red)}
+.parent{margin-top:16px;border:2px dashed #3d6f6b}.parent h3{margin:20px 0 6px;font:700 17px Fredoka,sans-serif;color:var(--ink)}
+.num{flex:0 0 96px!important;width:96px}
+.pinbg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:20;padding:16px}
+.pinbox{background:var(--panel);border-radius:24px;padding:22px;width:min(320px,100%);text-align:center}
+.dots{display:flex;gap:14px;justify-content:center;margin:6px 0 16px}.dots i{width:16px;height:16px;border-radius:50%;border:3px solid var(--dim)}.dots i.on{background:var(--gold);border-color:var(--gold)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button{background:var(--panel2);border-radius:16px;min-height:60px;font:700 24px Fredoka,sans-serif}
+.shake2{animation:sh .35s}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#000;border:0;border-radius:20px;padding:14px 18px;font-size:16px;z-index:9;display:none;text-align:center;max-width:90vw}
 .note{color:var(--dim);font-size:19px;margin-top:20px}
 [hidden]{display:none!important}
@@ -151,11 +167,6 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
     <h2 class="px">Today's missions</h2>
     <ul class="missions" id="missions"></ul>
     <p class="prog px" id="mprog"></p>
-    <details>
-     <summary>Parent controls: edit missions</summary>
-     <div class="edit" id="edit"></div>
-     <div class="edit"><div><input id="newM" placeholder="New mission, e.g. Feed the dog" maxlength="40"><button class="btn" id="addM">Add</button></div></div>
-    </details>
    </div>
 
    <div class="card">
@@ -179,11 +190,34 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
    </div>
 
    <div class="card big">
+    <h2 class="px">Coin shop</h2>
+    <p class="sub">Spend your coins on real rewards. A parent has to OK each one.</p>
+    <div class="shop" id="shop"></div>
+    <div id="mine"></div>
+   </div>
+
+   <div class="card big">
     <h2 class="px">Trophy room</h2>
     <div class="trophies" id="trophies"></div>
    </div>
   </div>
-  <p class="note">Stars on the times-table buttons show how many times he has beaten each table. Missions reset every morning. Each one is worth 10 XP. Finish all of them for a 25 coin bonus.</p>
+  <div class="card parent" id="parent">
+   <h2 class="px">Parent zone</h2>
+   <div id="pLocked"><p class="sub" id="pMsg">Grown-ups only. Enter the parent PIN to edit missions, rewards and approve purchases.</p><button class="btn" id="pOpen">Unlock</button></div>
+   <div id="pOpenView" hidden>
+    <h3>Waiting for your OK</h3><div id="pend"></div>
+    <h3>Missions</h3>
+    <div class="edit" id="edit"></div>
+    <div class="edit"><div><input id="newM" placeholder="New mission, e.g. Feed the dog" maxlength="40"><button class="btn" id="addM">Add</button></div></div>
+    <h3>Shop rewards</h3>
+    <div class="edit" id="redit"></div>
+    <div class="edit"><div><input id="newR" placeholder="New reward, e.g. Ice cream trip" maxlength="40"><input id="newRc" type="number" min="1" max="9999" value="50" aria-label="Price in coins" class="num"><button class="btn" id="addR">Add</button></div></div>
+    <h3>Coins</h3>
+    <div class="edit"><div><input id="adj" type="number" value="10" aria-label="Coins to give or take" class="num"><button class="btn" id="give">Give</button><button class="btn g" id="take">Take</button></div></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn g" id="pChange">Change PIN</button><button class="btn" id="pLock">Lock</button></div>
+   </div>
+  </div>
+  <p class="note">Stars on the times-table buttons show how many times he has beaten each table. Missions reset every morning. Each one is worth 10 XP and 2 coins. Finish all of them for a 25 coin bonus.</p>
  </section>
 
  <section id="battle" hidden>
@@ -215,6 +249,12 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
  </section>
 </main>
 <div class="toast px" id="toast"></div>
+<div class="pinbg" id="pinbg" hidden><div class="pinbox" role="dialog" aria-modal="true" aria-labelledby="pinT">
+ <h2 class="px" id="pinT">Parent PIN</h2><p class="sub" id="pinS"></p>
+ <div class="dots" id="dots"></div>
+ <div class="pad" id="pad"></div>
+ <button class="btn g" id="pinX" style="width:100%;margin-top:12px">Cancel</button>
+</div></div>
 
 <script>
 {
@@ -223,8 +263,10 @@ const KEY='crosboss3000';
 const DEF_M=['Make your bed','Brush teeth (morning)','Get dressed','Homework done','Read for 20 minutes','Tidy your room','Brush teeth (night)'];
 const RANKS=['Rookie','Block Builder','Dart Sniper','Video Pro','Redstone Brain','Legend','Mega Boss','CrosBoss3000'];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-let S={xp:0,coins:0,wins:{},missions:DEF_M.map((n,i)=>({id:'m'+i,n})),day:'',done:[]};
+const DEF_R=[['15 min extra screen time',50],['Pick what\'s for dinner',80],['Stay up 15 min later',60],['Pick the family movie',70],['Dessert of your choice',40],['Blaster battle with a parent',30],['Pick a weekend adventure',150]];
+let S={xp:0,coins:0,wins:{},missions:DEF_M.map((n,i)=>({id:'m'+i,n})),day:'',done:[],rewards:DEF_R.map(([n,c],i)=>({id:'r'+i,n,c})),reqs:[],pin:'',bonusDay:''};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+S.rewards=S.rewards||DEF_R.map(([n,c],i)=>({id:'r'+i,n,c}));S.reqs=S.reqs||[];
 let dbDoc=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(dbDoc)dbDoc.set(JSON.parse(JSON.stringify(S))).catch(()=>{})};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -252,7 +294,7 @@ const tune=fs=>fs.forEach((f,i)=>setTimeout(()=>beep(f,.15),i*120));
 
 /* XP */
 const addXP=(xp,coins=0)=>{const before=Math.floor(S.xp/100);S.xp+=xp;S.coins+=coins;if(Math.floor(S.xp/100)>before){tune([523,659,784,1047]);toast('LEVEL UP! You are now level '+(Math.floor(S.xp/100)+1))}save();stats()};
-const stats=()=>{const lv=Math.floor(S.xp/100)+1,into=S.xp%100;$('lvl').textContent='LV '+lv;$('xpbar').style.width=into+'%';$('xptext').textContent=into+' / 100 XP';$('rank').textContent=RANKS[Math.min(RANKS.length-1,Math.floor((lv-1)/3))];$('coins').textContent=S.coins;$('wins').textContent=Object.values(S.wins).reduce((a,b)=>a+b,0);trophies()};
+const stats=()=>{const lv=Math.floor(S.xp/100)+1,into=S.xp%100;$('lvl').textContent='LV '+lv;$('xpbar').style.width=into+'%';$('xptext').textContent=into+' / 100 XP';$('rank').textContent=RANKS[Math.min(RANKS.length-1,Math.floor((lv-1)/3))];$('coins').textContent=S.coins;if(typeof renderShop==='function'&&$('shop'))renderShop();$('wins').textContent=Object.values(S.wins).reduce((a,b)=>a+b,0);trophies()};
 
 /* HQ */
 const pickDay=arr=>{const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return arr[n%arr.length]};
@@ -262,20 +304,60 @@ const NERF=['Knock down 5 paper cups in under 60 seconds.','Hit a target from 10
 
 const renderM=()=>{
  if(S.day!==today()){S.day=today();S.done=[];save()}
- $('missions').innerHTML=S.missions.map(m=>{const d=S.done.includes(m.id);return `<li><button class="${d?'done':''}" data-m="${m.id}" aria-pressed="${d}"><span class="box">${d?'✓':''}</span><span class="t">${esc(m.n)}</span><small>+10</small></button></li>`}).join('');
+ $('missions').innerHTML=S.missions.map(m=>{const d=S.done.includes(m.id);return `<li><button class="${d?'done':''}" data-m="${m.id}" aria-pressed="${d}"><span class="box">${d?'✓':''}</span><span class="t">${esc(m.n)}</span><small>+10 XP · +2</small></button></li>`}).join('');
  const n=S.done.filter(id=>S.missions.some(m=>m.id===id)).length;
  $('mprog').textContent=n===S.missions.length&&n?'ALL MISSIONS COMPLETE, BOSS!':`${n} of ${S.missions.length} done`;
  $('edit').innerHTML=S.missions.map(m=>`<div><input value="${esc(m.n)}" data-e="${m.id}" maxlength="40" aria-label="Mission name"><button class="x" data-x="${m.id}" aria-label="Remove">✕</button></div>`).join('');
 };
 $('missions').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const id=b.dataset.m;
- if(S.done.includes(id)){S.done=S.done.filter(x=>x!==id);S.xp=Math.max(0,S.xp-10);beep(220)}
- else{S.done.push(id);beep(880);addXP(10);if(S.missions.every(m=>S.done.includes(m.id))){S.coins+=25;tune([659,784,1047]);toast('All missions done! +25 coins')}}
+ if(S.done.includes(id)){S.done=S.done.filter(x=>x!==id);S.xp=Math.max(0,S.xp-10);S.coins=Math.max(0,S.coins-2);beep(220)}
+ else{S.done.push(id);beep(880);addXP(10,2);if(S.bonusDay!==today()&&S.missions.every(m=>S.done.includes(m.id))){S.bonusDay=today();S.coins+=25;tune([659,784,1047]);toast('All missions done! +25 coins')}}
  save();stats();renderM()};
 $('edit').oninput=e=>{const m=S.missions.find(m=>m.id===e.target.dataset.e);if(m){m.n=e.target.value;save();
  const t=document.querySelector(`[data-m="${m.id}"] .t`);if(t)t.textContent=m.n}};
 $('edit').onclick=e=>{const id=e.target.dataset.x;if(!id)return;S.missions=S.missions.filter(m=>m.id!==id);save();renderM()};
 $('addM').onclick=()=>{const v=$('newM').value.trim();if(!v)return;S.missions.push({id:'m'+Date.now(),n:v});$('newM').value='';save();renderM()};
 $('newM').onkeydown=e=>{if(e.key==='Enter')$('addM').click()};
+
+/* coin shop */
+const fmtD=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const renderShop=()=>{
+ $('shop').innerHTML=S.rewards.map(r=>`<div class="rw"><b>${esc(r.n)}</b><div class="price"><span class="coin"></span>${r.c}</div><button data-buy="${r.id}" ${S.coins<r.c?'disabled':''}>${S.coins<r.c?'Need '+(r.c-S.coins)+' more':'Buy'}</button></div>`).join('');
+ const mine=S.reqs.slice(-6).reverse();
+ $('mine').innerHTML=mine.length?'<h3 style="margin:18px 0 4px;font:700 17px Fredoka,sans-serif">My rewards</h3>'+mine.map(q=>`<div class="req"><span>${esc(q.n)}</span><em class="${q.st==='ok'?'ok':q.st==='no'?'no':''}">${q.st==='ok'?'Approved! Enjoy':q.st==='no'?'Not this time (coins back)':'Waiting for a parent'} · ${fmtD(q.t)}</em></div>`).join(''):'';
+ renderPend()};
+$('shop').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled)return;const r=S.rewards.find(x=>x.id===b.dataset.buy);if(!r||S.coins<r.c)return;
+ S.coins-=r.c;S.reqs.push({id:'q'+Date.now(),n:r.n,c:r.c,t:Date.now(),st:'wait'});if(S.reqs.length>40)S.reqs=S.reqs.slice(-40);
+ save();stats();renderShop();tune([784,988,1175]);toast('Bought! Show a parent to get it approved.')};
+
+/* parent PIN */
+const hash=v=>{let h=5381;for(const ch of 'cb3k:'+v)h=(h*33^ch.charCodeAt(0))>>>0;return h.toString(36)};
+let pinCb=null,pinVal='';
+const pinDots=()=>{$('dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<pinVal.length?'on':''}"></i>`).join('')};
+$('pad').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}" aria-label="${k==='⌫'?'Delete':k}">${k}</button>`).join('');
+const askPin=(title,sub,cb)=>{pinCb=cb;pinVal='';$('pinT').textContent=title;$('pinS').textContent=sub;pinDots();$('pinbg').hidden=false;$('pad').querySelector('button').focus()};
+const closePin=()=>{$('pinbg').hidden=true;pinCb=null};
+$('pinX').onclick=closePin;
+const pinKey=k=>{if(k==='⌫'){pinVal=pinVal.slice(0,-1);pinDots();return}if(pinVal.length>=4)return;pinVal+=k;pinDots();beep(600,.05);
+ if(pinVal.length===4)setTimeout(()=>{const v=pinVal;pinVal='';pinDots();if(pinCb)pinCb(v)},150)};
+$('pad').onclick=e=>{const b=e.target.closest('[data-k]');if(b)pinKey(b.dataset.k)};
+addEventListener('keydown',e=>{if($('pinbg').hidden)return;if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('⌫');else if(e.key==='Escape')closePin()});
+const wrong=()=>{const b=document.querySelector('.pinbox');b.classList.remove('shake2');void b.offsetWidth;b.classList.add('shake2');beep(140,.2,'sawtooth');$('pinS').textContent='Wrong PIN. Try again.'};
+const setPin=(after)=>askPin('Make a parent PIN','Choose 4 numbers only grown-ups know.',a=>askPin('Type it again','Just to be sure.',b=>{if(a!==b){askPin('Make a parent PIN','They didn\'t match. Start over.',()=>{});setPin(after);return}S.pin=hash(a);save();closePin();toast('Parent PIN saved');after&&after()}));
+let lockT;
+const unlock=()=>{$('pLocked').hidden=true;$('pOpenView').hidden=false;renderM();renderR();renderPend();clearTimeout(lockT);lockT=setTimeout(lock,10*60*1000)};
+const lock=()=>{$('pLocked').hidden=false;$('pOpenView').hidden=true;clearTimeout(lockT)};
+$('pOpen').onclick=()=>{if(!S.pin)return setPin(unlock);askPin('Parent PIN','Enter your 4-digit PIN.',v=>{if(hash(v)===S.pin){closePin();unlock()}else wrong()})};
+$('pLock').onclick=lock;
+$('pChange').onclick=()=>setPin(()=>{});
+const renderR=()=>{$('redit').innerHTML=S.rewards.map(r=>`<div><input value="${esc(r.n)}" data-rn="${r.id}" maxlength="40" aria-label="Reward name"><input class="num" type="number" min="1" max="9999" value="${r.c}" data-rc="${r.id}" aria-label="Price in coins"><button class="x" data-rx="${r.id}" aria-label="Remove">✕</button></div>`).join('')};
+$('redit').oninput=e=>{const t=e.target,r=S.rewards.find(x=>x.id===(t.dataset.rn||t.dataset.rc));if(!r)return;if(t.dataset.rn)r.n=t.value;else r.c=Math.max(1,Math.min(9999,parseInt(t.value)||1));save();renderShop()};
+$('redit').onclick=e=>{const id=e.target.dataset.rx;if(!id)return;S.rewards=S.rewards.filter(r=>r.id!==id);save();renderR();renderShop()};
+$('addR').onclick=()=>{const v=$('newR').value.trim();if(!v)return;S.rewards.push({id:'r'+Date.now(),n:v,c:Math.max(1,Math.min(9999,parseInt($('newRc').value)||50))});$('newR').value='';save();renderR();renderShop()};
+const renderPend=()=>{const w=S.reqs.filter(q=>q.st==='wait');$('pend').innerHTML=w.length?w.map(q=>`<div class="req"><span>${esc(q.n)} <em>· ${q.c} coins · ${fmtD(q.t)}</em></span><button class="btn" data-ok="${q.id}">Approve</button><button class="btn g" data-no="${q.id}">Say no + refund</button></div>`).join(''):'<p class="sub">Nothing waiting.</p>'};
+$('pend').onclick=e=>{const q=S.reqs.find(x=>x.id===(e.target.dataset.ok||e.target.dataset.no));if(!q)return;if(e.target.dataset.ok)q.st='ok';else{q.st='no';S.coins+=q.c}save();stats();renderShop()};
+const adj=sign=>{const n=Math.max(0,Math.min(9999,parseInt($('adj').value)||0));S.coins=Math.max(0,S.coins+sign*n);save();stats();renderShop();toast((sign>0?'Gave ':'Took ')+n+' coins')};
+$('give').onclick=()=>adj(1);$('take').onclick=()=>adj(-1);
 
 const hq=()=>{
  const d=new Date(),h=d.getHours();
