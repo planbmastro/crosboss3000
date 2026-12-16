@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="CrosBoss">
 <meta name="theme-color" content="#0a1d20">
 <title>CrosBoss3000</title>
-<meta name="claude:search" content="A kid's personal home base app with a daily mission checklist, XP levels, coins, a birthday countdown and daily video and target-practice challenges. It also has a math boss battle game where you answer addition, subtraction, multiplication and division questions to defeat cartoon bosses. It looks like a teal cartoon game screen with orange and lime accents, starring a cartoon kid in round glasses and cartoon bosses.">
+<meta name="claude:search" content="A kid's personal home base app with a daily mission checklist, XP levels, coins, a birthday countdown and daily video and target-practice challenges. It also has a math boss battle game where you answer addition, subtraction, multiplication and division questions to defeat cartoon bosses, with five levels each plus a speed run and an endless tower. It looks like a teal cartoon game screen with orange and lime accents, starring a cartoon kid in round glasses and cartoon bosses, with five levels each plus a speed run and an endless tower.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +103,21 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
 .tables button{background:var(--panel2);border:0;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.25);font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:16px;min-height:64px}
 .tables button.mix{grid-column:1/-1;background:var(--hot);color:#000;font-size:16px}
 .tables small{display:block;font-size:16px;color:var(--xp);margin-top:6px}
+.arcadeH{font-size:24px;color:var(--gold);margin:28px 0 12px}
+.boss .stars{color:var(--gold);font-size:22px;letter-spacing:2px}
+.lvhead{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}.lvhead h2{font-size:26px;margin:0 0 4px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:14px}
+.levels button{background:var(--panel2);border-radius:18px;padding:14px;text-align:left;display:grid;gap:4px;min-height:84px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.levels button b{font:700 20px Fredoka,sans-serif}.levels button span{color:var(--dim);font-size:14px}.levels button em{font-style:normal;color:var(--xp);font-size:14px;font-weight:800}
+.levels button.won{outline:3px solid var(--xp)}.levels button:disabled{opacity:.45;cursor:not-allowed}
+.info{position:absolute;right:16px;top:12px;font-size:15px;color:var(--ink);text-align:right}
+.qt{height:10px;border-radius:99px;background:#0a1d20;margin:14px 0 0;overflow:hidden}.qt i{display:block;height:100%;width:100%;background:var(--xp);border-radius:99px}
+.qt.warn i{background:var(--red)}
+.q.long{font-size:clamp(19px,4.4vw,26px);text-align:left;line-height:1.35;max-width:760px;margin-inline:auto}
+.kp{max-width:420px;margin:0 auto}.typed{background:#0a1d20;border-radius:16px;text-align:center;font-size:36px;padding:8px;min-height:62px;margin-bottom:10px}
+.kpg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpg button{background:var(--panel2);border-radius:16px;min-height:60px;font:700 26px Fredoka,sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.kpg .fire{background:var(--hot);color:#000;font-size:20px}
+.typed.ok{background:var(--xp);color:#000}.typed.bad{background:var(--red)}
 .end{text-align:center;padding:24px 10px}
 .end h2{font-size:clamp(18px,5vw,30px);color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.35)}
 .end p{font-size:18px}
@@ -118,6 +133,12 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
 .req .ok{color:var(--xp)}.req .no{color:var(--red)}
 .parent{margin-top:16px;border:2px dashed #3d6f6b}.parent h3{margin:20px 0 6px;font:700 17px Fredoka,sans-serif;color:var(--ink)}
 .num{flex:0 0 96px!important;width:96px}
+.report{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.report div{background:#0b2023;border-radius:14px;padding:10px 12px}.report b{display:block;font:700 24px Fredoka,sans-serif;color:var(--gold)}.report span{font-size:14px;color:var(--dim);font-weight:800}
+.report .wide{grid-column:1/-1;font-size:15px}
+.s2{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:25;display:grid;place-items:center;padding:16px}
+.s2box{background:var(--panel);border-radius:24px;padding:24px;width:min(480px,100%);text-align:center}
+.s2box h2{font-size:30px;color:var(--gold);margin:6px 0}.s2box ul{text-align:left;margin:12px 0 18px;padding-left:22px}.s2box li{margin:6px 0}
 .pinbg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:20;padding:16px}
 .pinbox{background:var(--panel);border-radius:24px;padding:22px;width:min(320px,100%);text-align:center}
 .dots{display:flex;gap:14px;justify-content:center;margin:6px 0 16px}.dots i{width:16px;height:16px;border-radius:50%;border:3px solid var(--dim)}.dots i.on{background:var(--gold);border-color:var(--gold)}
@@ -217,6 +238,7 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
    <h2 class="px">Parent zone</h2>
    <div id="pLocked"><p class="sub" id="pMsg">Grown-ups only. Enter the parent PIN to edit missions, rewards and approve purchases.</p><button class="btn" id="pOpen">Unlock</button></div>
    <div id="pOpenView" hidden>
+    <h3>Progress report</h3><div id="report" class="report"></div>
     <h3>Waiting for your OK</h3><div id="pend"></div>
     <h3>Missions</h3>
     <div class="edit" id="edit"></div>
@@ -229,31 +251,40 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
     <div class="row" style="justify-content:flex-start"><button class="btn g" id="pChange">Change PIN</button><button class="btn" id="pLock">Lock</button></div>
    </div>
   </div>
-  <p class="note">Stars on the times-table buttons show how many times he has beaten each table. Missions reset every morning. Each one is worth 10 XP and 2 coins. Finish all of them for a 25 coin bonus.</p>
+  <p class="note">Stars on the times-table buttons show how many times he has beaten each table. Missions reset every morning. Each one is worth 10 XP and 2 coins. Finish all of them for a 10 coin bonus. Battles pay coins the first time you beat each level, plus up to 25 coins a day for replays and arcade.</p>
  </section>
 
  <section id="battle" hidden>
   <div id="pickView">
-   <p style="margin-top:0;color:var(--dim)">Pick a boss. Get answers right to blast it. Three in a row is a COMBO and does double damage.</p>
+   <p style="margin-top:0;color:var(--dim)">Every boss has 5 levels. Beat a level to unlock the next one. Can you get all the stars?</p>
    <div class="pick" id="pick"></div>
+   <h2 class="px arcadeH">Arcade</h2>
+   <div class="pick" id="arcade"></div>
   </div>
-  <div id="tableView" class="card" hidden>
-   <h2 class="px">Which times table?</h2>
-   <p style="margin-top:0;color:var(--dim)">Pick one to practice. The golem keeps asking until you have it down.</p>
-   <div class="tables" id="tables"></div>
-   <p class="prog px" id="weakNote"></p>
-   <div class="row"><button class="btn g" id="tBack">Back</button></div>
+  <div id="levelView" class="card" hidden>
+   <div class="lvhead"><div class="art" id="lvArt"></div><div><h2 class="px" id="lvName"></h2><p class="sub" id="lvDesc"></p></div></div>
+   <div class="levels" id="levels"></div>
+   <div id="practice" hidden>
+    <h3 class="px" style="margin:22px 0 4px">Practice one times table</h3>
+    <p class="sub">No timer, pick from 4 answers. The golem remembers facts you miss.</p>
+    <div class="tables" id="tables"></div>
+    <p class="prog px" id="weakNote"></p>
+   </div>
+   <div id="speedOps" hidden><div class="tables" id="ops"></div></div>
+   <div class="row"><button class="btn g" id="lvBack">Back</button></div>
   </div>
   <div id="fightView" hidden>
    <div class="arena" id="arena">
-    <div class="combo px" id="combo"></div>
+    <div class="combo px" id="combo"></div><div class="info px" id="info"></div>
     <div class="fighters">
      <div class="f"><div class="art" id="meC"></div><div class="hp me" id="meHp"></div></div>
      <div class="f"><div class="art" id="bossC"></div><div class="px" id="bossName" style="font-size:16px;color:var(--gold)"></div><div class="hp" id="bossHp"></div></div>
     </div>
    </div>
+   <div class="qt" id="qtWrap"><i id="qt"></i></div>
    <div class="q px" id="q"></div>
    <div class="ans" id="ans"></div>
+   <div class="kp" id="kp" hidden><div class="typed px" id="typed">&nbsp;</div><div class="kpg" id="kpg"></div></div>
    <div class="msg" id="msg"></div>
    <div class="row"><button class="btn g" id="flee">Run away</button></div>
   </div>
@@ -284,10 +315,15 @@ const KEY='crosboss3000';
 const DEF_M=['Make your bed','Brush teeth (morning)','Get dressed','Wear eyepatch (2–4 hours)','Read for 20 minutes','Tidy your room','Brush teeth (night)'];
 const RANKS=['Rookie','Block Builder','Dart Sniper','Video Pro','Redstone Brain','Legend','Mega Boss','CrosBoss3000'];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const DEF_R=[['15 min extra screen time',50],['Pick what\'s for dinner',80],['Stay up 15 min later',60],['Pick the family movie',70],['Dessert of your choice',40],['Blaster battle with a parent',30],['Pick a weekend adventure',150]];
+const DEF_R=[['15 min extra screen time',150],['Pick what\'s for dinner',250],['Stay up 15 min later',200],['Pick the family movie',220],['Dessert of your choice',120],['Blaster battle with a parent',100],['Pick a weekend adventure',500]];
 let S={xp:0,coins:0,wins:{},missions:DEF_M.map((n,i)=>({id:'m'+i,n})),day:'',done:[],rewards:DEF_R.map(([n,c],i)=>({id:'r'+i,n,c})),reqs:[],pin:'',bonusDay:''};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
 S.rewards=S.rewards||DEF_R.map(([n,c],i)=>({id:'r'+i,n,c}));S.reqs=S.reqs||[];
+S.st=S.st||{md:0,qa:0,qc:0,earned:0,spent:0};
+if(!S.mig3){S.mig3=1;if(S.xp||S.coins){const tw=S.tw||{};S.season2={coins:S.coins,xp:S.xp,lvl:Math.floor(S.xp/100)+1,wins:Object.assign({},S.wins||{}),tables:Object.keys(tw).length,reqs:(S.reqs||[]).length,date:Date.now(),seen:0};Object.assign(S,{xp:0,coins:0,wins:{},tier:{},tw:{},weak:{},best:{},towerBest:0,reqs:[],done:[],day:'',bonusDay:'',bc:null})}}
+if(!S.mig2){S.mig2=1;S.tier=S.tier||{};for(const k in S.wins||{})if(S.wins[k]>0&&!S.tier[k])S.tier[k]=1;
+ const NP={'15 min extra screen time':[50,150],"Pick what's for dinner":[80,250],'Stay up 15 min later':[60,200],'Pick the family movie':[70,220],'Dessert of your choice':[40,120],'Blaster battle with a parent':[30,100],'Pick a weekend adventure':[150,500]};
+ for(const r of S.rewards){const n=NP[r.n];if(n&&r.c===n[0])r.c=n[1]}}
 if(!S.mig1){S.mig1=1;const h=S.missions.find(m=>m.n==='Homework done');if(h)h.n='Wear eyepatch (2–4 hours)';else if(!S.missions.some(m=>/eye ?patch/i.test(m.n)))S.missions.splice(3,0,{id:'mEye',n:'Wear eyepatch (2–4 hours)'})}
 let dbDoc=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(dbDoc)dbDoc.set(JSON.parse(JSON.stringify(S))).catch(()=>{})};
@@ -295,27 +331,82 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* cartoon art */
 const ART={"hero": "<ellipse cx=\"100\" cy=\"250\" rx=\"62\" ry=\"7\" fill=\"#000\" opacity=\".25\"/> <!-- legs --> <rect x=\"72\" y=\"196\" width=\"24\" height=\"48\" rx=\"10\" fill=\"#8a5a3c\"/> <rect x=\"104\" y=\"196\" width=\"24\" height=\"48\" rx=\"10\" fill=\"#8a5a3c\"/> <path d=\"M78 200v40M86 200v40M110 200v40M118 200v40\" stroke=\"#6b4229\" stroke-width=\"2\" opacity=\".6\"/> <rect x=\"64\" y=\"236\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#1d1d24\"/> <rect x=\"100\" y=\"236\" width=\"36\" height=\"14\" rx=\"7\" fill=\"#1d1d24\"/> <!-- body --> <path d=\"M58 152q42-14 84 0l6 56q-48 10-96 0z\" fill=\"#1b2238\"/> <path d=\"M84 148q16 8 32 0\" stroke=\"#0c1020\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M54 202q46 10 92 0\" stroke=\"#0c1020\" stroke-width=\"5\" fill=\"none\"/> <!-- arms --> <path d=\"M60 158q-18 18-14 44\" stroke=\"#1b2238\" stroke-width=\"18\" stroke-linecap=\"round\" fill=\"none\"/> <path d=\"M140 158q18 14 20 34\" stroke=\"#1b2238\" stroke-width=\"18\" stroke-linecap=\"round\" fill=\"none\"/> <circle cx=\"46\" cy=\"204\" r=\"9\" fill=\"#f1c7a0\"/> <!-- blaster --> <g transform=\"rotate(-12 166 196)\"> <rect x=\"148\" y=\"186\" width=\"44\" height=\"16\" rx=\"5\" fill=\"#ff7a1a\"/> <rect x=\"186\" y=\"189\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#2d6cdf\"/> <rect x=\"156\" y=\"198\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#ffd23f\"/> <rect x=\"160\" y=\"180\" width=\"18\" height=\"8\" rx=\"3\" fill=\"#2d6cdf\"/> </g> <circle cx=\"160\" cy=\"198\" r=\"9\" fill=\"#f1c7a0\"/> <!-- head --> <circle cx=\"40\" cy=\"96\" r=\"0\"/> <ellipse cx=\"44\" cy=\"98\" rx=\"11\" ry=\"14\" fill=\"#e8b78f\"/> <ellipse cx=\"156\" cy=\"98\" rx=\"11\" ry=\"14\" fill=\"#e8b78f\"/> <ellipse cx=\"100\" cy=\"92\" rx=\"56\" ry=\"58\" fill=\"#f1c7a0\"/> <path d=\"M42 104C34 44 66 24 100 24C134 24 166 44 158 104L152 86H48Z\" fill=\"#3b2516\"/> <path d=\"M46 66Q100 34 154 66L154 86L146 80L138 88L128 80L118 88L108 80L98 88L88 80L78 88L68 80L58 88L48 82Z\" fill=\"#3b2516\"/> <path d=\"M58 52q40-22 84 0M70 40q24-10 48-4\" stroke=\"#5a3a1e\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M84 60l-4 18M104 58l-2 20M122 60l2 18\" stroke=\"#5a3a1e\" stroke-width=\"3\" stroke-linecap=\"round\"/> <!-- glasses --> <g fill=\"#ffffff\" fill-opacity=\".25\" stroke=\"#8a5528\" stroke-width=\"5\"> <circle cx=\"76\" cy=\"100\" r=\"17\"/><circle cx=\"124\" cy=\"100\" r=\"17\"/> </g> <path d=\"M93 98q7-5 14 0\" stroke=\"#8a5528\" stroke-width=\"4\" fill=\"none\"/> <path d=\"M59 98h-12M141 98h12\" stroke=\"#8a5528\" stroke-width=\"4\"/> <path d=\"M64 90q6-6 12-4\" stroke=\"#fff\" stroke-width=\"3\" opacity=\".7\" fill=\"none\" stroke-linecap=\"round\"/> <!-- eyes --> <ellipse cx=\"77\" cy=\"102\" rx=\"5\" ry=\"6\" fill=\"#2a1a10\"/><circle cx=\"79\" cy=\"100\" r=\"1.8\" fill=\"#fff\"/> <ellipse cx=\"123\" cy=\"102\" rx=\"5\" ry=\"6\" fill=\"#2a1a10\"/><circle cx=\"125\" cy=\"100\" r=\"1.8\" fill=\"#fff\"/> <!-- nose, cheeks, smile --> <path d=\"M98 108q4 6 0 10\" stroke=\"#d99a72\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/> <circle cx=\"62\" cy=\"122\" r=\"8\" fill=\"#f29a8a\" opacity=\".5\"/><circle cx=\"138\" cy=\"122\" r=\"8\" fill=\"#f29a8a\" opacity=\".5\"/> <path d=\"M76 124q24 26 48 0z\" fill=\"#9c2f43\"/> <path d=\"M80 125h40l-3 6h-34z\" fill=\"#fff\"/> <path d=\"M86 140q14 6 28 0\" fill=\"#e86b7a\" opacity=\".8\"/>", "slime": "<ellipse cx=\"100\" cy=\"186\" rx=\"70\" ry=\"8\" fill=\"#000\" opacity=\".25\"/> <path d=\"M30 180Q20 110 60 80Q100 56 140 80Q180 110 170 180Z\" fill=\"#7ed957\"/> <path d=\"M40 176Q36 120 66 94\" stroke=\"#b6f08f\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/> <path d=\"M30 180Q100 196 170 180L170 172Q100 186 30 172Z\" fill=\"#4fa83a\"/> <circle cx=\"52\" cy=\"150\" r=\"7\" fill=\"#4fa83a\"/><circle cx=\"148\" cy=\"140\" r=\"5\" fill=\"#4fa83a\"/> <path d=\"M66 70L60 36L82 54L100 28L118 54L140 36L134 70Z\" fill=\"#ffd23f\" stroke=\"#c9971a\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <circle cx=\"100\" cy=\"50\" r=\"6\" fill=\"#ff4d5e\"/> <ellipse cx=\"78\" cy=\"118\" rx=\"14\" ry=\"17\" fill=\"#fff\"/><ellipse cx=\"122\" cy=\"118\" rx=\"14\" ry=\"17\" fill=\"#fff\"/> <circle cx=\"82\" cy=\"122\" r=\"8\" fill=\"#1d1d24\"/><circle cx=\"118\" cy=\"122\" r=\"8\" fill=\"#1d1d24\"/> <path d=\"M62 98l26 10M138 98l-26 10\" stroke=\"#2f6b22\" stroke-width=\"6\" stroke-linecap=\"round\"/> <path d=\"M76 150Q100 168 124 150\" stroke=\"#2f6b22\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>", "golem": "<ellipse cx=\"100\" cy=\"190\" rx=\"70\" ry=\"7\" fill=\"#000\" opacity=\".25\"/> <rect x=\"60\" y=\"150\" width=\"30\" height=\"38\" rx=\"8\" fill=\"#7d868c\"/><rect x=\"110\" y=\"150\" width=\"30\" height=\"38\" rx=\"8\" fill=\"#7d868c\"/> <path d=\"M42 70Q100 46 158 70L166 156Q100 172 34 156Z\" fill=\"#9aa3a9\"/> <path d=\"M26 82Q10 120 22 156\" stroke=\"#7d868c\" stroke-width=\"26\" stroke-linecap=\"round\" fill=\"none\"/> <path d=\"M174 82Q190 120 178 156\" stroke=\"#7d868c\" stroke-width=\"26\" stroke-linecap=\"round\" fill=\"none\"/> <path d=\"M58 30Q100 12 142 30L148 78Q100 90 52 78Z\" fill=\"#b2bbc1\"/> <path d=\"M60 120l18-8 10 14M120 130l16-10M94 150l10-8\" stroke=\"#6b7378\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M54 40Q66 26 84 30M120 26Q140 26 146 44\" stroke=\"#6fbf4a\" stroke-width=\"9\" stroke-linecap=\"round\" fill=\"none\"/> <rect x=\"66\" y=\"46\" width=\"24\" height=\"14\" rx=\"4\" fill=\"#ff4d5e\"/><rect x=\"110\" y=\"46\" width=\"24\" height=\"14\" rx=\"4\" fill=\"#ff4d5e\"/> <rect x=\"72\" y=\"49\" width=\"8\" height=\"8\" rx=\"2\" fill=\"#ffd0d4\"/><rect x=\"116\" y=\"49\" width=\"8\" height=\"8\" rx=\"2\" fill=\"#ffd0d4\"/> <rect x=\"76\" y=\"66\" width=\"48\" height=\"8\" rx=\"4\" fill=\"#4b5459\"/>", "spider": "<ellipse cx=\"100\" cy=\"188\" rx=\"76\" ry=\"7\" fill=\"#000\" opacity=\".25\"/> <g stroke=\"#5d3a94\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M70 110L30 70L12 110M66 124L22 112L8 156M70 136L34 150L28 186M78 146L58 170L62 188\"/> <path d=\"M130 110L170 70L188 110M134 124L178 112L192 156M130 136L166 150L172 186M122 146L142 170L138 188\"/></g> <ellipse cx=\"100\" cy=\"118\" rx=\"46\" ry=\"42\" fill=\"#7a4fc0\"/> <ellipse cx=\"100\" cy=\"66\" rx=\"30\" ry=\"26\" fill=\"#9b6bd6\"/> <path d=\"M80 120Q100 104 120 120Q100 150 80 120Z\" fill=\"#ff4d5e\" opacity=\".85\"/> <circle cx=\"88\" cy=\"62\" r=\"8\" fill=\"#ff4d5e\"/><circle cx=\"112\" cy=\"62\" r=\"8\" fill=\"#ff4d5e\"/> <circle cx=\"96\" cy=\"50\" r=\"4\" fill=\"#ff4d5e\"/><circle cx=\"104\" cy=\"50\" r=\"4\" fill=\"#ff4d5e\"/> <circle cx=\"90\" cy=\"60\" r=\"3\" fill=\"#fff\"/><circle cx=\"114\" cy=\"60\" r=\"3\" fill=\"#fff\"/> <path d=\"M90 82l4 10 4-8M110 82l-4 10-4-8\" fill=\"#fff\"/>", "mega": "<ellipse cx=\"100\" cy=\"192\" rx=\"74\" ry=\"7\" fill=\"#000\" opacity=\".25\"/> <rect x=\"58\" y=\"150\" width=\"32\" height=\"40\" rx=\"8\" fill=\"#2a2a3a\"/><rect x=\"110\" y=\"150\" width=\"32\" height=\"40\" rx=\"8\" fill=\"#2a2a3a\"/> <rect x=\"54\" y=\"180\" width=\"40\" height=\"12\" rx=\"6\" fill=\"#ff7a1a\"/><rect x=\"106\" y=\"180\" width=\"40\" height=\"12\" rx=\"6\" fill=\"#ff7a1a\"/> <rect x=\"46\" y=\"88\" width=\"108\" height=\"72\" rx=\"18\" fill=\"#33334a\"/> <circle cx=\"100\" cy=\"122\" r=\"16\" fill=\"#45d4e6\"/><circle cx=\"100\" cy=\"122\" r=\"8\" fill=\"#c8f6ff\"/> <circle cx=\"38\" cy=\"98\" r=\"20\" fill=\"#ff7a1a\"/><circle cx=\"162\" cy=\"98\" r=\"20\" fill=\"#ff7a1a\"/> <path d=\"M30 112Q20 140 30 162M170 112Q180 140 170 162\" stroke=\"#33334a\" stroke-width=\"18\" stroke-linecap=\"round\" fill=\"none\"/> <rect x=\"56\" y=\"22\" width=\"88\" height=\"66\" rx=\"20\" fill=\"#3d3d58\"/> <path d=\"M62 30L44 4L76 24M138 30L156 4L124 24\" fill=\"#ffd23f\" stroke=\"#c9971a\" stroke-width=\"3\" stroke-linejoin=\"round\"/> <path d=\"M68 46l26 8v8H68zM132 46l-26 8v8h26z\" fill=\"#ff4d5e\"/> <rect x=\"74\" y=\"70\" width=\"52\" height=\"10\" rx=\"3\" fill=\"#1d1d2b\"/> <path d=\"M80 70v10M90 70v10M100 70v10M110 70v10M120 70v10\" stroke=\"#fff\" stroke-width=\"3\"/>"};
+ART.ninja="<ellipse cx=\"100\" cy=\"190\" rx=\"60\" ry=\"7\" fill=\"#000\" opacity=\".25\"/><rect x=\"70\" y=\"150\" width=\"24\" height=\"38\" rx=\"10\" fill=\"#1d1d2b\"/><rect x=\"106\" y=\"150\" width=\"24\" height=\"38\" rx=\"10\" fill=\"#1d1d2b\"/><path d=\"M56 110q44-20 88 0l6 50q-50 12-100 0z\" fill=\"#26263a\"/><path d=\"M58 120q-24 10-30 34\" stroke=\"#26263a\" stroke-width=\"16\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M142 120q22 0 32-20\" stroke=\"#26263a\" stroke-width=\"16\" stroke-linecap=\"round\" fill=\"none\"/><g transform=\"translate(178 92) rotate(20)\"><path d=\"M0-16L4-4 16 0 4 4 0 16-4 4-16 0-4-4Z\" fill=\"#c8d0d6\" stroke=\"#8a949b\" stroke-width=\"2\"/><circle r=\"3\" fill=\"#555\"/></g><rect x=\"56\" y=\"136\" width=\"88\" height=\"8\" fill=\"#ff4d5e\"/><circle cx=\"100\" cy=\"72\" r=\"46\" fill=\"#26263a\"/><rect x=\"56\" y=\"62\" width=\"88\" height=\"24\" rx=\"12\" fill=\"#f1c7a0\"/><path d=\"M54 50h92v10H54z\" fill=\"#ff4d5e\"/><path d=\"M146 54l24-10-6 20z\" fill=\"#ff4d5e\"/><path d=\"M70 76q10-8 20 0M110 76q10-8 20 0\" stroke=\"#1d1d24\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M66 66l24 5M134 66l-24 5\" stroke=\"#1d1d24\" stroke-width=\"4\" stroke-linecap=\"round\"/>";
+ART.phantom="<ellipse cx=\"100\" cy=\"190\" rx=\"56\" ry=\"7\" fill=\"#000\" opacity=\".2\"/><path d=\"M46 170V90a54 54 0 0 1 108 0v80l-14-12-13 14-14-14-13 14-14-14-13 14-14-14z\" fill=\"#e8f4ff\"/><path d=\"M60 160V96\" stroke=\"#c4dcf2\" stroke-width=\"8\" stroke-linecap=\"round\"/><ellipse cx=\"80\" cy=\"92\" rx=\"10\" ry=\"14\" fill=\"#2a2a44\"/><ellipse cx=\"120\" cy=\"92\" rx=\"10\" ry=\"14\" fill=\"#2a2a44\"/><circle cx=\"83\" cy=\"88\" r=\"3\" fill=\"#fff\"/><circle cx=\"123\" cy=\"88\" r=\"3\" fill=\"#fff\"/><ellipse cx=\"100\" cy=\"124\" rx=\"12\" ry=\"9\" fill=\"#2a2a44\"/><path d=\"M150 112q12 10 10 26\" stroke=\"#e8f4ff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><g transform=\"translate(160 146)\"><circle r=\"24\" fill=\"#ffd23f\"/><path d=\"M0 0V-24A24 24 0 0 1 24 0Z\" fill=\"#ff7a1a\"/><path d=\"M0-24V24M-24 0H24\" stroke=\"#c9971a\" stroke-width=\"3\"/></g>";
+ART.wizard="<ellipse cx=\"100\" cy=\"192\" rx=\"64\" ry=\"7\" fill=\"#000\" opacity=\".25\"/><path d=\"M60 190L74 100h52l14 90z\" fill=\"#2d6cdf\"/><path d=\"M70 150l-12 40h24zM130 150l12 40h-24z\" fill=\"#1c4597\"/><path d=\"M130 120q20 4 26-10\" stroke=\"#2d6cdf\" stroke-width=\"14\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M152 70v60\" stroke=\"#8a5a3c\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"152\" cy=\"64\" r=\"11\" fill=\"#45d4e6\"/><circle cx=\"100\" cy=\"88\" r=\"28\" fill=\"#f1c7a0\"/><path d=\"M72 96q28 76 56 0q-8 14-28 14t-28-14z\" fill=\"#eef2f5\"/><path d=\"M62 70L100 6l38 64z\" fill=\"#1c4597\"/><ellipse cx=\"100\" cy=\"70\" rx=\"46\" ry=\"10\" fill=\"#2d6cdf\"/><path d=\"M96 30l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z\" fill=\"#ffd23f\"/><circle cx=\"112\" cy=\"52\" r=\"3\" fill=\"#ffd23f\"/><circle cx=\"88\" cy=\"48\" r=\"2\" fill=\"#ffd23f\"/><circle cx=\"90\" cy=\"86\" r=\"4\" fill=\"#2a1a10\"/><circle cx=\"110\" cy=\"86\" r=\"4\" fill=\"#2a1a10\"/><path d=\"M84 78l10 2M116 78l-10 2\" stroke=\"#eef2f5\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"rotate(-10 73 133)\"><rect x=\"56\" y=\"120\" width=\"34\" height=\"26\" rx=\"3\" fill=\"#ff7a1a\"/><path d=\"M73 122v24\" stroke=\"#c4550a\" stroke-width=\"3\"/></g>";
+ART.tower="<rect x=\"60\" y=\"40\" width=\"80\" height=\"150\" fill=\"#5b6770\"/><path d=\"M60 40V20h16v10h16V20h16v10h16V20h16v20z\" fill=\"#5b6770\"/><rect x=\"88\" y=\"150\" width=\"24\" height=\"40\" rx=\"12\" fill=\"#2a1a10\"/><rect x=\"80\" y=\"60\" width=\"14\" height=\"20\" rx=\"7\" fill=\"#ffd23f\"/><rect x=\"106\" y=\"60\" width=\"14\" height=\"20\" rx=\"7\" fill=\"#ffd23f\"/><rect x=\"80\" y=\"104\" width=\"14\" height=\"20\" rx=\"7\" fill=\"#ffd23f\"/><rect x=\"106\" y=\"104\" width=\"14\" height=\"20\" rx=\"7\" fill=\"#ffd23f\"/><path d=\"M100 20V2l22 8-22 8\" fill=\"#ff4d5e\"/><path d=\"M66 90h68M66 140h68\" stroke=\"#4b555c\" stroke-width=\"3\"/>";
+ART.clock="<circle cx=\"100\" cy=\"100\" r=\"80\" fill=\"#ff7a1a\"/><circle cx=\"100\" cy=\"100\" r=\"64\" fill=\"#fff8ec\"/><path d=\"M100 100V54M100 100l30 18\" stroke=\"#1d1d24\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"100\" r=\"7\" fill=\"#1d1d24\"/><path d=\"M100 42v8M158 100h-8M100 158v-8M42 100h8\" stroke=\"#1d1d24\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M40 30l24 18M160 30l-24 18\" stroke=\"#ff7a1a\" stroke-width=\"14\" stroke-linecap=\"round\"/>";
 const draw=(el,name,crop)=>{el.innerHTML=`<svg viewBox="${crop||(name==='hero'?'0 0 200 260':'0 0 200 200')}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${name==='hero'?'Crosby':name}">${ART[name]}</svg>`};
 
 /* math */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+const NAMES=['Crosby','Max','Leo','Ava','Mia','Sam','Zoe','Eli'];
+const GEN={
+ slime(t){const R=[[10,89,5,60],[15,99,15,99],[100,999,10,99],[100,999,100,999],[1000,9999,100,9999]][t-1];const add=Math.random()<.5;let a,b;
+  for(let k=0;k<30;k++){a=rnd(R[0],R[1]);b=rnd(R[2],R[3]);if(!add&&b>a)[a,b]=[b,a];if(t!==2||(add?(a%10+b%10>=10):(a%10<b%10&&a!==b)))break}
+  if(t===1&&add&&a+b>99)b=rnd(1,99-a);if(!add&&a===b)a+=rnd(1,9);
+  return add?{q:`${a} + ${b}`,a:a+b}:{q:`${a} − ${b}`,a:a-b}},
+ golem(t,table){let a,b;
+  if(table){a=table;b=rnd(1,12>10&&t>2?12:10);}
+  else if(t===1){a=pick([2,3,4,5,10]);b=rnd(1,10)}
+  else if(t===2){const w=Object.keys(S.weak||{});if(w.length&&Math.random()<.35)[a,b]=pick(w).split('x').map(Number);else{a=rnd(2,10);b=rnd(2,10)}}
+  else if(t===3){a=rnd(2,12);b=rnd(2,12)}
+  else if(t===4){a=rnd(2,12);b=rnd(2,9);if(Math.random()<.5)return{q:`${b*10} × ${a}`,a:a*b*10,hint:`${b} × ${a} = ${a*b}, then add a zero → ${a*b*10}`}}
+  else{a=rnd(12,49);b=rnd(3,9);return{q:`${a} × ${b}`,a:a*b,hint:`Split it: ${Math.floor(a/10)*10} × ${b} = ${Math.floor(a/10)*10*b}, ${a%10} × ${b} = ${a%10*b}, add them → ${a*b}`}}
+  if(Math.random()<.5)[a,b]=[b,a];return{q:`${a} × ${b}`,a:a*b,x:a,y:b}},
+ spider(t){let b,c;
+  if(t===1){b=rnd(2,5);c=rnd(1,10)}else if(t===2){b=rnd(2,10);c=rnd(2,10)}else if(t===3){b=rnd(2,12);c=rnd(2,12)}
+  else if(t===4){b=rnd(2,9);c=rnd(2,9)*10}else{b=rnd(3,9);c=rnd(12,Math.floor(999/b))}
+  return{q:`${b*c} ÷ ${b}`,a:c,hint:`Think: ${b} × ? = ${b*c}. ${b} × ${c} = ${b*c}, so the answer is ${c}.`}},
+ ninja(t){
+  if(t===1){const a=rnd(2,30),b=rnd(2,20);return{q:`□ + ${b} = ${a+b}`,a,hint:`${a+b} − ${b} = ${a}`}}
+  if(t===2){const a=rnd(20,99),b=rnd(5,a-5);return Math.random()<.5?{q:`□ − ${b} = ${a-b}`,a,hint:`${a-b} + ${b} = ${a}`}:{q:`${a} − □ = ${a-b}`,a:b,hint:`${a} − ${a-b} = ${b}`}}
+  if(t===3){const a=rnd(2,10),b=rnd(2,10);return{q:`□ × ${b} = ${a*b}`,a,hint:`${a*b} ÷ ${b} = ${a}`}}
+  if(t===4){const a=rnd(2,12),b=rnd(2,12);return Math.random()<.5?{q:`${a*b} ÷ □ = ${a}`,a:b,hint:`${a} × ${b} = ${a*b}`}:{q:`${a} × □ = ${a*b}`,a:b,hint:`${a*b} ÷ ${a} = ${b}`}}
+  const a=rnd(2,9),x=rnd(2,12),c=rnd(1,20);return Math.random()<.5?{q:`${a} × □ + ${c} = ${a*x+c}`,a:x,hint:`${a*x+c} − ${c} = ${a*x}, then ${a*x} ÷ ${a} = ${x}`}:{q:`□ × ${a} − ${c} = ${a*x-c}`,a:x,hint:`${a*x-c} + ${c} = ${a*x}, then ${a*x} ÷ ${a} = ${x}`}},
+ phantom(t){
+  if(t===1){const k=rnd(1,12);return{q:`½ of ${k*2}`,a:k,hint:`Half means split into 2 equal parts: ${k*2} ÷ 2 = ${k}`}}
+  if(t===2){const d=pick([3,4,5]),k=rnd(1,10);return{q:`1/${d} of ${d*k}`,a:k,hint:`Split ${d*k} into ${d} equal parts: ${d*k} ÷ ${d} = ${k}`}}
+  if(t===3){const d=pick([3,4,5,6]),m=rnd(2,d-1),k=rnd(2,10);return{q:`${m}/${d} of ${d*k}`,a:m*k,hint:`1/${d} of ${d*k} is ${k}. You need ${m} of those: ${m} × ${k} = ${m*k}`}}
+  if(t===4){const d=pick([2,3,4,5]),m=rnd(1,d-1),f=rnd(2,5);return{q:`${m}/${d} = □/${d*f}`,a:m*f,hint:`${d} × ${f} = ${d*f}, so do the same to the top: ${m} × ${f} = ${m*f}`}}
+  const v=rnd(0,2);
+  if(v===0){const d=pick([4,6,8,10]),m=rnd(2,d-1),k=rnd(3,12);return{q:`${m}/${d} of ${d*k}`,a:m*k,hint:`${d*k} ÷ ${d} = ${k}, then ${m} × ${k} = ${m*k}`}}
+  if(v===1){const d=pick([5,6,8,10,12]),a=rnd(1,d-2),b=rnd(1,d-1-a);return{q:`${a}/${d} + ${b}/${d} = □/${d}`,a:a+b,hint:`Same bottom number, so add the tops: ${a} + ${b} = ${a+b}`}}
+  const d=pick([2,3,4,5,6,8]),k=rnd(2,9);return{q:`${k} is 1/□ of ${d*k}`,a:d,hint:`${d*k} ÷ ${k} = ${d}`}},
+ wizard(t){const n=pick(NAMES),T=[
+  [()=>{const a=rnd(12,60),b=rnd(5,39);return{q:`${n} has ${a} foam darts and finds ${b} more. How many darts now?`,a:a+b}},
+   ()=>{const a=rnd(30,90),b=rnd(5,a-5);return{q:`A video is ${a} seconds long. ${n} cuts ${b} seconds. How long is it now?`,a:a-b}}],
+  [()=>{const a=rnd(3,9),b=rnd(4,10);return{q:`There are ${a} boxes with ${b} blocks in each. How many blocks?`,a:a*b}},
+   ()=>{const a=rnd(3,9),b=rnd(3,10);return{q:`${a*b} darts are shared equally by ${a} friends. How many each?`,a:b}}],
+  [()=>{const k=rnd(2,5),p=rnd(3,9),c=rnd(k*p+5,99);return{q:`${n} has ${c} coins and buys ${k} toys that cost ${p} coins each. How many coins are left?`,a:c-k*p,hint:`${k} × ${p} = ${k*p}, then ${c} − ${k*p} = ${c-k*p}`}},
+   ()=>{const a=rnd(3,8),b=rnd(4,9),x=rnd(2,15);return{q:`${a} teams have ${b} players. ${x} more kids join. How many kids in all?`,a:a*b+x,hint:`${a} × ${b} = ${a*b}, then + ${x} = ${a*b+x}`}}],
+  [()=>{const v=rnd(5,9),d=rnd(1,4),m=rnd(3,6);return{q:`${n} makes ${v} videos that are ${m} minutes each, then deletes ${d} of them. How many minutes of video are left?`,a:(v-d)*m,hint:`${v} − ${d} = ${v-d} videos, × ${m} minutes = ${(v-d)*m}`}},
+   ()=>{const p=rnd(3,8),k=rnd(4,9),e=rnd(2,6);return{q:`Each pack has ${k} darts. ${n} buys ${p} packs and loses ${e} darts. How many darts now?`,a:p*k-e,hint:`${p} × ${k} = ${p*k}, then − ${e} = ${p*k-e}`}}],
+  [()=>{const r=rnd(6,12),c=rnd(8,12),s=rnd(20,r*c-10);return{q:`A theater has ${r} rows of ${c} seats. ${s} people sit down. How many seats are empty?`,a:r*c-s,hint:`${r} × ${c} = ${r*c}, then ${r*c} − ${s} = ${r*c-s}`}},
+   ()=>{const w=rnd(3,6),d=rnd(15,40),x=rnd(10,50);return{q:`${n} reads ${d} pages a day for ${w} days, then ${x} more pages. How many pages in all?`,a:w*d+x,hint:`${w} × ${d} = ${w*d}, then + ${x} = ${w*d+x}`}},
+   ()=>{const g=rnd(3,8),k=rnd(3,9),c=rnd(2,5);const tot=g*k*c;return{q:`${tot} coins are split equally into ${c} bags. Each bag is split equally between ${g} kids. How many coins does each kid get?`,a:k,hint:`${tot} ÷ ${c} = ${g*k}, then ${g*k} ÷ ${g} = ${k}`}}]];
+  const o=pick(T[t-1])();o.long=1;if(!o.hint)o.hint=`The answer was ${o.a}.`;return o},
+ mega(t){return GEN[pick(['slime','golem','spider','ninja','phantom','wizard'])](t)}
+};
 const BOSSES=[
- {id:'slime',name:'Slime King',hp:8,desc:'Adding and subtracting up to 100.',reward:40,make(){if(Math.random()<.5){const a=rnd(10,89),b=rnd(5,99-a);return[`${a} + ${b}`,a+b]}const a=rnd(20,99),b=rnd(5,a-5);return[`${a} − ${b}`,a-b]}},
- {id:'golem',name:'Stone Golem',hp:10,desc:'Times tables. Pick one table to practice, or mix them all.',reward:60,make(){
-  const w=Object.keys(S.weak||{}).filter(k=>!F.table||k.split('x').includes(String(F.table)));
-  if(w.length&&Math.random()<.35){const[a,b]=w[rnd(0,w.length-1)].split('x').map(Number);return Math.random()<.5?[`${a} × ${b}`,a*b,a,b]:[`${b} × ${a}`,a*b,b,a]}
-  const a=F.table||rnd(2,10),b=rnd(1,10);return Math.random()<.5?[`${a} × ${b}`,a*b,a,b]:[`${b} × ${a}`,a*b,b,a]}},
- {id:'spider',name:'Shadow Spider',hp:10,desc:'Dividing. Think backwards from the times tables.',reward:80,make(){const b=rnd(2,10),c=rnd(2,10);return[`${b*c} ÷ ${b}`,c]}},
- {id:'mega',name:'MEGA BOSS 3000',hp:15,desc:'Everything, including bigger numbers to 1000. Final boss.',reward:150,make(){const t=rnd(0,3);if(t==0){const a=rnd(100,699),b=rnd(50,299);return[`${a} + ${b}`,a+b]}if(t==1){const a=rnd(200,999),b=rnd(50,a-50);return[`${a} − ${b}`,a-b]}if(t==2){const a=rnd(3,12),b=rnd(3,12);return[`${a} × ${b}`,a*b]}const b=rnd(3,10),c=rnd(3,12);return[`${b*c} ÷ ${b}`,c]}}
-];
-
+ {id:'slime',name:'Slime King',desc:'Adding and subtracting. Up to 4-digit numbers at level 5.'},
+ {id:'golem',name:'Stone Golem',desc:'Times tables, then bigger multiplying. Practice one table any time.'},
+ {id:'spider',name:'Shadow Spider',desc:'Dividing. Level 5 splits 3-digit numbers.'},
+ {id:'ninja',name:'Number Ninja',desc:'Find the missing number: □ × 7 = 56.'},
+ {id:'phantom',name:'Fraction Phantom',desc:'Fractions: ¾ of 20, equal fractions, adding fractions.'},
+ {id:'wizard',name:'Word Wizard',desc:'Word problems. Read carefully! Higher levels take two steps.'},
+ {id:'mega',name:'MEGA BOSS 3000',desc:'Everything mixed together, with extra health. Final boss.'}];
+const TIERS=[{hp:8,me:5,sec:0,type:0},{hp:10,me:5,sec:25,type:0},{hp:12,me:4,sec:20,type:1},{hp:14,me:4,sec:15,type:1},{hp:16,me:3,sec:12,type:1}];
+const tierNote=t=>['Pick from 4 answers','25 second timer','Type the answer · 20s','Type it · 15s · 4 hearts','Type it · 12s · 3 hearts'][t-1];
+const stars=id=>{const n=(S.tier||{})[id]||0;return '★'.repeat(n)+'☆'.repeat(5-n)};
 /* toast + sound */
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)};
 let ac;const beep=(f,d=.12,type='square')=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=.06;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
 const tune=fs=>fs.forEach((f,i)=>setTimeout(()=>beep(f,.15),i*120));
 
 /* XP */
-const addXP=(xp,coins=0)=>{const before=Math.floor(S.xp/100);S.xp+=xp;S.coins+=coins;if(Math.floor(S.xp/100)>before){tune([523,659,784,1047]);toast('LEVEL UP! You are now level '+(Math.floor(S.xp/100)+1))}save();stats()};
+const addXP=(xp,coins=0)=>{const before=Math.floor(S.xp/100);S.xp+=xp;S.coins+=coins;if(S.st&&coins>0)S.st.earned+=coins;if(Math.floor(S.xp/100)>before){tune([523,659,784,1047]);toast('LEVEL UP! You are now level '+(Math.floor(S.xp/100)+1))}save();stats()};
 const stats=()=>{const lv=Math.floor(S.xp/100)+1,into=S.xp%100;$('lvl').textContent='LV '+lv;$('xpbar').style.width=into+'%';$('xptext').textContent=into+' / 100 XP';$('rank').textContent=RANKS[Math.min(RANKS.length-1,Math.floor((lv-1)/3))];$('coins').textContent=S.coins;if(typeof renderShop==='function'&&$('shop'))renderShop();$('wins').textContent=Object.values(S.wins).reduce((a,b)=>a+b,0);trophies()};
 
 /* HQ */
@@ -332,8 +423,8 @@ const renderM=()=>{
  $('edit').innerHTML=S.missions.map(m=>`<div><input value="${esc(m.n)}" data-e="${m.id}" maxlength="40" aria-label="Mission name"><button class="x" data-x="${m.id}" aria-label="Remove">✕</button></div>`).join('');
 };
 $('missions').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const id=b.dataset.m;
- if(S.done.includes(id)){S.done=S.done.filter(x=>x!==id);S.xp=Math.max(0,S.xp-10);S.coins=Math.max(0,S.coins-2);beep(220)}
- else{S.done.push(id);beep(880);addXP(10,2);if(S.bonusDay!==today()&&S.missions.every(m=>S.done.includes(m.id))){S.bonusDay=today();S.coins+=25;tune([659,784,1047]);toast('All missions done! +25 coins')}}
+ if(S.done.includes(id)){S.done=S.done.filter(x=>x!==id);S.st.md=Math.max(0,S.st.md-1);S.xp=Math.max(0,S.xp-10);S.coins=Math.max(0,S.coins-2);beep(220)}
+ else{S.done.push(id);S.st.md++;beep(880);addXP(10,2);if(S.bonusDay!==today()&&S.missions.every(m=>S.done.includes(m.id))){S.bonusDay=today();S.coins+=10;tune([659,784,1047]);toast('All missions done! +10 coins')}}
  save();stats();renderM()};
 $('edit').oninput=e=>{const m=S.missions.find(m=>m.id===e.target.dataset.e);if(m){m.n=e.target.value;save();
  const t=document.querySelector(`[data-m="${m.id}"] .t`);if(t)t.textContent=m.n}};
@@ -349,7 +440,7 @@ const renderShop=()=>{
  $('mine').innerHTML=mine.length?'<h3 style="margin:18px 0 4px;font:700 17px Fredoka,sans-serif">My rewards</h3>'+mine.map(q=>`<div class="req"><span>${esc(q.n)}</span><em class="${q.st==='ok'?'ok':q.st==='no'?'no':''}">${q.st==='ok'?'Approved! Enjoy':q.st==='no'?'Not this time (coins back)':'Waiting for a parent'} · ${fmtD(q.t)}</em></div>`).join(''):'';
  renderPend()};
 $('shop').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled)return;const r=S.rewards.find(x=>x.id===b.dataset.buy);if(!r||S.coins<r.c)return;
- S.coins-=r.c;S.reqs.push({id:'q'+Date.now(),n:r.n,c:r.c,t:Date.now(),st:'wait'});if(S.reqs.length>40)S.reqs=S.reqs.slice(-40);
+ S.coins-=r.c;S.st.spent+=r.c;S.reqs.push({id:'q'+Date.now(),n:r.n,c:r.c,t:Date.now(),st:'wait'});if(S.reqs.length>40)S.reqs=S.reqs.slice(-40);
  save();stats();renderShop();tune([784,988,1175]);toast('Bought! Show a parent to get it approved.')};
 
 /* parent PIN */
@@ -367,7 +458,7 @@ addEventListener('keydown',e=>{if($('pinbg').hidden)return;if(/^[0-9]$/.test(e.k
 const wrong=()=>{const b=document.querySelector('.pinbox');b.classList.remove('shake2');void b.offsetWidth;b.classList.add('shake2');beep(140,.2,'sawtooth');$('pinS').textContent='Wrong PIN. Try again.'};
 const setPin=(after)=>askPin('Make a parent PIN','Choose 4 numbers only grown-ups know.',a=>askPin('Type it again','Just to be sure.',b=>{if(a!==b){askPin('Make a parent PIN','They didn\'t match. Start over.',()=>{});setPin(after);return}S.pin=hash(a);save();closePin();toast('Parent PIN saved');after&&after()}));
 let lockT;
-const unlock=()=>{$('pLocked').hidden=true;$('pOpenView').hidden=false;renderM();renderR();renderPend();clearTimeout(lockT);lockT=setTimeout(lock,10*60*1000)};
+const unlock=()=>{$('pLocked').hidden=true;$('pOpenView').hidden=false;renderReport();renderM();renderR();renderPend();clearTimeout(lockT);lockT=setTimeout(lock,10*60*1000)};
 const lock=()=>{$('pLocked').hidden=false;$('pOpenView').hidden=true;clearTimeout(lockT)};
 $('pOpen').onclick=()=>{if(!S.pin)return setPin(unlock);askPin('Parent PIN','Enter your 4-digit PIN.',v=>{if(hash(v)===S.pin){closePin();unlock()}else wrong()})};
 $('pLock').onclick=lock;
@@ -384,14 +475,15 @@ $('give').onclick=()=>adj(1);$('take').onclick=()=>adj(-1);
 /* tutorial */
 const TOUR=[
  {sel:'.hero',t:'Welcome, Boss!',p:'This is CrosBoss3000, your own app. Let me show you around. Tap Next.',tab:'hq',art:'hero'},
- {sel:'#missions',t:'Daily missions',p:'Tap a mission when you finish it in real life. Each one gives you 10 XP and 2 coins. Do them all for a 25 coin bonus! They reset every morning.',tab:'hq',art:'hero'},
+ {sel:'#missions',t:'Daily missions',p:'Tap a mission when you finish it in real life. Each one gives you 10 XP and 2 coins. Do them all for a 10 coin bonus! They reset every morning.',tab:'hq',art:'hero'},
  {sel:'.lvl',t:'Level up',p:'XP fills this bar. Every 100 XP you level up and earn a new rank. Can you reach CrosBoss3000 rank?',tab:'hq',art:'hero'},
  {sel:'.stats',t:'Coins and trophies',p:'Your coins and how many bosses you have beaten show up here.',tab:'hq',art:'hero'},
  {sel:'#shop',t:'Coin shop',p:'Spend coins on real rewards like screen time or picking dinner. After you buy, show a parent so they can say OK.',tab:'hq',art:'hero'},
  {sel:'#t-battle',t:'Boss Battle',p:'This is where you fight bosses with math. Let\'s look!',tab:'hq',art:'mega'},
- {sel:'#pick',t:'Pick a boss',p:'Each boss uses different math. The Stone Golem is for times tables. You can pick just one table to practice.',tab:'battle',art:'golem'},
+ {sel:'#pick',t:'Pick a boss',p:'Each boss has 5 levels, and they get HARD. From level 3 you type the answer, and there is a timer. The Stone Golem also lets you practice one times table.',tab:'battle',art:'golem'},
  {sel:'#pick .boss',t:'How to win',p:'Tap the right answer to blast the boss. Get 3 right in a row for a COMBO and double damage! Wrong answers show you how to work it out, so you get better every time.',tab:'battle',art:'slime'},
- {sel:'#trophies',t:'Trophy room',p:'Every boss you beat shows up here. Collect them all!',tab:'hq',art:'spider'},
+ {sel:'#arcade',t:'Arcade',p:'Speed Run: answer as many as you can in 60 seconds. Endless Tower: climb as high as you can. Try to beat your best!',tab:'battle',art:'clock'},
+ {sel:'#trophies',t:'Trophy room',p:'Every boss you beat shows up here with its stars. Get all 35 stars!',tab:'hq',art:'spider'},
  {sel:'#helpB',t:'You\'re ready, Boss!',p:'Tap this ? any time to see this tour again. Now go finish a mission or battle a boss!',tab:'hq',art:'hero'}];
 let ti=0;
 const place=()=>{const st=TOUR[ti],sp=$('spot'),tip=document.querySelector('.tip');
@@ -414,6 +506,18 @@ addEventListener('resize',()=>{if(!$('tour').hidden)place()});addEventListener('
 addEventListener('keydown',e=>{if($('tour').hidden)return;if(e.key==='ArrowRight')$('tNext').click();else if(e.key==='ArrowLeft')$('tBackB').click();else if(e.key==='Escape')endTour()});
 
 
+const renderReport=()=>{const st=S.st,T=S.tier||{},acc=st.qa?Math.round(st.qc/st.qa*100):0,nst=Object.values(T).reduce((a,b)=>a+b,0);
+ const tiles=[[Math.floor(S.xp/100)+1,'Level ('+S.xp+' XP)'],[S.coins,'Coins now'],[nst+' / 35','Boss stars'],[st.md,'Missions done*'],[st.qc+' / '+st.qa,'Math answers right*'],[acc+'%','Accuracy*'],[S.towerBest||0,'Tower best floor'],[Math.max(0,...Object.values(S.best||{0:0})),'Speed Run best'],[st.earned,'Coins earned*'],[st.spent,'Coins spent*']];
+ let h=tiles.map(([b,l])=>`<div><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('');
+ h+=`<div class="wide"><span>Boss levels</span><br>${BOSSES.map(b=>esc(b.name)+' '+stars(b.id)).join('<br>')}</div>`;
+ const w=Object.keys(S.weak||{});h+=`<div class="wide"><span>Tricky times-table facts right now</span><br>${w.length?w.map(k=>k.replace('x',' × ')).join(', '):'None. Nice!'}</div>`;
+ const z=S.season2;if(z)h+=`<div class="wide"><span>Season 1 results, before the reset (${fmtD(z.date)})</span><br>Level ${z.lvl} · ${z.xp} XP · ${z.coins} coins · bosses beaten: ${Object.entries(z.wins).map(([k,v])=>{const b=BOSSES.find(x=>x.id===k);return (b?esc(b.name):esc(k))+' ×'+v}).join(', ')||'none'} · ${z.tables} times tables practiced · ${z.reqs} shop purchases</div>`;
+ h+=`<div class="wide"><span>* Counted from the Season 2 update onward.</span></div>`;
+ $('report').innerHTML=h};
+const season2=()=>{const z=S.season2;if(!z||z.seen)return;
+ const d=document.createElement('div');d.className='s2';d.innerHTML=`<div class="s2box" role="dialog" aria-modal="true"><div class="art" id="s2art" style="width:110px;margin:0 auto"></div><h2 class="px">Season 2!</h2><p>You crushed Season 1, Boss. The bosses got way harder, there are 3 new bosses, and 2 new arcade games.</p><ul><li>Everyone starts fresh: <b>Level 1, 0 coins, 0 stars</b></li><li>Every boss now has <b>5 levels</b>. Can you get all 35 stars?</li><li>Already did some missions today? <b>Check them off again</b> to earn your first coins!</li></ul><button class="btn" id="s2go" style="width:100%">Let's go!</button></div>`;
+ document.body.appendChild(d);draw($('s2art'),'mega');tune([523,659,784,1047]);$('s2go').onclick=()=>{z.seen=1;save();d.hidden=true};$('s2go').focus()};
+
 const hq=()=>{
  const d=new Date(),h=d.getHours();
  $('hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Boss.';
@@ -426,7 +530,7 @@ const hq=()=>{
  const j=pickDay(JOKES);$('jq').textContent=j[0];$('ja').textContent=j[1];
  $('vid').textContent=pickDay(VIDS);$('nerf').textContent=pickDay(NERF);
 };
-const trophies=()=>{$('trophies').innerHTML=BOSSES.map(b=>`<div class="tro ${S.wins[b.id]?'':'no'}"><div class="art" data-s="${b.id}"></div><div class="px">${esc(b.name)}</div><div>${S.wins[b.id]?'Beaten ×'+S.wins[b.id]:'Not yet'}</div></div>`).join('');
+const trophies=()=>{S.tier=S.tier||{};$('trophies').innerHTML=BOSSES.map(b=>`<div class="tro ${S.tier[b.id]?'':'no'}"><div class="art" data-s="${b.id}"></div><div class="px">${esc(b.name)}</div><div style="color:var(--gold)">${stars(b.id)}</div></div>`).join('');
  document.querySelectorAll('#trophies .art').forEach(c=>draw(c,c.dataset.s))};
 
 /* tabs */
@@ -435,52 +539,99 @@ $('t-hq').onclick=()=>{tab('hq');history.replaceState(null,'',location.pathname+
 $('t-battle').onclick=()=>{tab('battle');location.hash='battle'};
 
 /* battle */
-let F=null;
-const showPick=()=>{$('pickView').hidden=false;$('tableView').hidden=true;$('fightView').hidden=true;$('endView').hidden=true;
- $('pick').innerHTML=BOSSES.map(b=>`<button class="boss" data-b="${b.id}"><div class="art" data-s="${b.id}"></div><b class="px">${b.name}</b><span>${b.desc}</span><em class="px">WIN: +${b.reward} XP · +${Math.round(b.reward/2)} coins${S.wins[b.id]?' · beaten ×'+S.wins[b.id]:''}</em></button>`).join('');
- document.querySelectorAll('#pick .art').forEach(c=>draw(c,c.dataset.s))};
-$('pick').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;if(b.dataset.b==='golem')return showTables();start(BOSSES.find(x=>x.id===b.dataset.b))};
-const showTables=()=>{$('pickView').hidden=true;$('tableView').hidden=false;S.tw=S.tw||{};
- $('tables').innerHTML=[2,3,4,5,6,7,8,9,10].map(n=>`<button data-t="${n}">×${n}${S.tw[n]?`<small>★${S.tw[n]}</small>`:''}</button>`).join('')+'<button class="mix" data-t="0">Mix them all</button>';
- const w=Object.keys(S.weak||{});$('weakNote').textContent=w.length?'Tricky facts the golem remembers: '+w.map(k=>k.replace('x',' × ')).join(', '):''};
-$('tables').onclick=e=>{const b=e.target.closest('[data-t]');if(b)start(BOSSES[1],+b.dataset.t)};
-$('tBack').onclick=showPick;
+let F=null,qTimer=null,gTimer=null;
+const views=v=>['pickView','levelView','fightView','endView'].forEach(k=>$(k).hidden=k!==v);
+const stopTimers=()=>{clearInterval(qTimer);clearInterval(gTimer);qTimer=gTimer=null};
+const ARCADE=[{id:'speed',name:'Speed Run',desc:'60 seconds on the clock. How many can you get right? Wrong answers just cost you time.',art:'clock'},{id:'tower',name:'Endless Tower',desc:'Climb floor by floor. It gets harder every 4 floors. 3 lives. How high can you go?',art:'tower'}];
+const showPick=()=>{stopTimers();views('pickView');S.tier=S.tier||{};
+ $('pick').innerHTML=BOSSES.map(b=>`<button class="boss" data-b="${b.id}"><div class="art" data-s="${b.id}"></div><b class="px">${b.name}</b><span>${b.desc}</span><div class="stars" aria-label="${(S.tier[b.id]||0)} of 5 levels beaten">${stars(b.id)}</div></button>`).join('');
+ $('arcade').innerHTML=ARCADE.map(a=>`<button class="boss" data-a="${a.id}"><div class="art" data-s="${a.art}"></div><b class="px">${a.name}</b><span>${a.desc}</span><em class="px">${a.id==='speed'?'Best: '+Math.max(0,...Object.values(S.best||{0:0})):'Best floor: '+(S.towerBest||0)}</em></button>`).join('');
+ document.querySelectorAll('#pick .art,#arcade .art').forEach(c=>draw(c,c.dataset.s))};
+$('pick').onclick=e=>{const b=e.target.closest('[data-b]');if(b)showLevels(BOSSES.find(x=>x.id===b.dataset.b))};
+$('arcade').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='tower')return startTower();showOps()};
+const reward=(id,t)=>({xp:20*t*(id==='mega'?2:1),first:10*t*(id==='mega'?2:1)});
+const showLevels=b=>{views('levelView');$('practice').hidden=b.id!=='golem';$('speedOps').hidden=true;$('levels').hidden=false;
+ draw($('lvArt'),b.id);$('lvName').textContent=b.name;$('lvDesc').textContent=b.desc;const won=(S.tier||{})[b.id]||0;
+ $('levels').innerHTML=[1,2,3,4,5].map(t=>{const rw=reward(b.id,t),lock=t>won+1;return `<button data-l="${t}" class="${t<=won?'won':''}" ${lock?'disabled':''}><b>Level ${t} ${t<=won?'★':lock?'🔒':''}</b><span>${tierNote(t)}</span><em>${t<=won?'+'+rw.xp+' XP':'First win: +'+rw.xp+' XP · +'+rw.first+' coins'}</em></button>`}).join('');
+ $('levels').onclick=e=>{const l=e.target.closest('[data-l]');if(l&&!l.disabled)startBoss(b,+l.dataset.l)};
+ if(b.id==='golem'){S.tw=S.tw||{};$('tables').innerHTML=[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<button data-t="${n}">×${n}${S.tw[n]?`<small>★${S.tw[n]}</small>`:''}</button>`).join('');
+  $('tables').onclick=e=>{const x=e.target.closest('[data-t]');if(x)startBoss(b,1,+x.dataset.t)};
+  const w=Object.keys(S.weak||{});$('weakNote').textContent=w.length?'Tricky facts: '+w.map(k=>k.replace('x',' × ')).join(', '):''}};
+const OPS=[['+','Adding','slime',2],['−','Subtracting','slime',2],['×','Times','golem',3],['÷','Dividing','spider',3],['mix','Mix it up','mega',3]];
+const showOps=()=>{views('levelView');$('practice').hidden=true;$('levels').hidden=true;$('speedOps').hidden=false;draw($('lvArt'),'clock');$('lvName').textContent='Speed Run';
+ S.best=S.best||{};$('lvDesc').textContent='60 seconds on the clock. Pick your math.';
+ $('ops').innerHTML=OPS.map(([k,n])=>`<button data-o="${k}" style="min-height:84px">${k==='mix'?'🎲':k}<small style="font-size:14px;color:var(--ink)">${n}</small><small>Best ${S.best[k]||0}</small></button>`).join('');
+ $('ops').onclick=e=>{const o=e.target.closest('[data-o]');if(o)startSpeed(o.dataset.o)}};
+$('lvBack').onclick=showPick;
 const hp=(el,n,max)=>{el.innerHTML=Array.from({length:max},(_,i)=>`<i class="${i<n?'':'off'}"></i>`).join('')};
-const start=(boss,table=0)=>{F={boss,table,bhp:boss.hp,me:5,streak:0,right:0,total:0,lock:false};
- $('pickView').hidden=true;$('tableView').hidden=true;$('endView').hidden=true;$('fightView').hidden=false;
- draw($('meC'),'hero');draw($('bossC'),boss.id);$('bossName').textContent=boss.name;tune([392,523]);next()};
-const next=()=>{const[q,a,x,y]=F.boss.make();F.a=a;F.x=x;F.y=y;F.lock=false;
- const opts=new Set([a]);if(x){[a+y,a-y,a+x,a-x].forEach(v=>{if(v>=0&&opts.size<4&&Math.random()<.7)opts.add(v)})}
- while(opts.size<4){const d=rnd(1,Math.max(3,Math.round(a*.15)));const v=a+(Math.random()<.5?-d:d);if(v>=0)opts.add(v)}
- $('q').textContent=q+' = ?';$('ans').innerHTML=[...opts].sort(()=>Math.random()-.5).map(v=>`<button data-v="${v}">${v}</button>`).join('');
- hp($('bossHp'),F.bhp,F.boss.hp);hp($('meHp'),F.me,5);$('combo').textContent=F.streak>=3?'COMBO ×2!':F.streak?'Streak '+F.streak:''};
-$('ans').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||F.lock)return;F.lock=true;F.total++;
- const ok=+b.dataset.v===F.a,ar=$('arena');
- const fk=F.x?[F.x,F.y].sort((m,n)=>m-n).join('x'):null;S.weak=S.weak||{};
- if(fk){if(ok&&S.weak[fk]){S.weak[fk]--;if(S.weak[fk]<=0)delete S.weak[fk]}if(!ok)S.weak[fk]=2;save()}
- if(ok){F.right++;F.streak++;const dmg=F.streak>=3?2:1;F.bhp=Math.max(0,F.bhp-dmg);b.classList.add('ok');beep(988,.08);setTimeout(()=>beep(660,.1),80);
-  const d=document.createElement('div');d.className='dart';ar.appendChild(d);
-  setTimeout(()=>{d.remove();$('bossC').classList.remove('shake');void $('bossC').offsetWidth;$('bossC').classList.add('shake');const p=document.createElement('div');p.className='pop px';p.textContent='-'+dmg;ar.appendChild(p);setTimeout(()=>p.remove(),900)},420);
-  $('msg').textContent=dmg>1?'COMBO HIT! Double damage!':['Direct hit!','Boom!','Nice shot, Boss!','Bullseye!'][rnd(0,3)];
- }else{F.streak=0;F.me--;b.classList.add('bad');[...$('ans').children].forEach(x=>{if(+x.dataset.v===F.a)x.classList.add('ok')});beep(140,.25,'sawtooth');
-  $('meC').classList.remove('shake');void $('meC').offsetWidth;$('meC').classList.add('shake');
-  $('msg').textContent=F.x&&F.x<=10?`Ouch! ${F.x} × ${F.y} means ${F.x} groups of ${F.y}: `+Array.from({length:F.x},(_,i)=>(i+1)*F.y).join(', ')+` → ${F.a}`:`Ouch! The answer was ${F.a}.`}
- hp($('bossHp'),F.bhp,F.boss.hp);hp($('meHp'),F.me,5);
- setTimeout(()=>{if(F.bhp<=0)end(true);else if(F.me<=0)end(false);else next()},ok?750:(F.x?3800:1700))};
-$('flee').onclick=showPick;
-const end=win=>{const b=F.boss,acc=Math.round(F.right/F.total*100);$('fightView').hidden=true;const v=$('endView');v.hidden=false;
- if(win){S.wins[b.id]=(S.wins[b.id]||0)+1;if(F.table){S.tw=S.tw||{};S.tw[F.table]=(S.tw[F.table]||0)+1}addXP(b.reward,Math.round(b.reward/2));tune([523,659,784,1047,784,1047]);
-  v.innerHTML=`<div class="art" id="endC" style="width:110px;margin:0 auto;filter:grayscale(1) opacity(.6) rotate(8deg)"></div><h2 class="px">VICTORY!</h2><p>You defeated ${b.name}!<br>+${b.reward} XP · +${Math.round(b.reward/2)} coins · ${acc}% correct</p>`}
- else{addXP(10);tune([392,330,262]);
-  v.innerHTML=`<div class="art" id="endC" style="width:110px;margin:0 auto"></div><h2 class="px">So close!</h2><p>${b.name} had ${F.bhp} HP left. You still earned +10 XP for training.<br>Every boss gets easier the more you practice.</p>`}
- v.innerHTML+=`<div class="row"><button class="btn" id="again">Battle again</button><button class="btn g" id="back">Pick a boss</button></div>`;
- draw($('endC'),b.id);$('again').onclick=()=>start(b);$('back').onclick=showPick};
+const setupFight=(art,name)=>{stopTimers();views('fightView');draw($('meC'),'hero');draw($('bossC'),art);$('bossName').textContent=name;$('msg').textContent='';$('combo').textContent='';tune([392,523])};
+const startBoss=(boss,tier,table=0)=>{const T=TIERS[tier-1];F={mode:'boss',boss,tier,table,bhp:T.hp+(boss.id==='mega'?5:0),me:T.me,streak:0,right:0,total:0};F.bmax=F.bhp;F.mmax=F.me;
+ setupFight(boss.id,boss.name+(table?' · ×'+table:' · Lv '+tier));next()};
+const startSpeed=op=>{F={mode:'speed',op,score:0,right:0,total:0,streak:0,endAt:Date.now()+60000};const o=OPS.find(x=>x[0]===op);
+ setupFight(o[2],'Speed Run');$('bossHp').innerHTML='';$('meHp').innerHTML='';
+ gTimer=setInterval(()=>{const left=Math.max(0,F.endAt-Date.now());$('info').textContent=`Score ${F.score} · 0:${String(Math.ceil(left/1000)).padStart(2,'0')}`;$('qt').style.width=left/600+'%';$('qtWrap').classList.toggle('warn',left<10000);if(!left)endSpeed()},100);next()};
+const startTower=()=>{F={mode:'tower',floor:1,me:3,mmax:3,streak:0,right:0,total:0};setupFight('tower','Floor 1');$('bossHp').innerHTML='';next()};
+const towerTier=()=>Math.min(5,1+Math.floor((F.floor-1)/4));
+const next=()=>{F.lock=false;let Q,tier=1;
+ if(F.mode==='boss'){tier=F.tier;Q=F.table?GEN.golem(1,F.table):GEN[F.boss.id](tier)}
+ else if(F.mode==='speed'){const o=OPS.find(x=>x[0]===F.op);Q=F.op==='+'?(()=>{let q;do q=GEN.slime(2);while(!q.q.includes('+'));return q})():F.op==='−'?(()=>{let q;do q=GEN.slime(2);while(!q.q.includes('−'));return q})():F.op==='mix'?GEN[pick(['slime','golem','spider'])](3):GEN[o[2]](3)}
+ else{tier=towerTier();const id=pick(['slime','golem','spider','ninja','phantom','wizard']);Q=GEN[id](tier);draw($('bossC'),id);$('bossName').textContent='Floor '+F.floor;$('info').textContent=`Floor ${F.floor} · Best ${S.towerBest||0}`}
+ F.Q=Q;F.a=Q.a;F.typed=F.mode==='speed'||TIERS[tier-1].type;
+ $('q').textContent=Q.q+(/□|\?$/.test(Q.q)?'':' = ?');$('q').classList.toggle('long',!!Q.long);
+ $('ans').hidden=!!F.typed;$('kp').hidden=!F.typed;
+ if(F.typed){F.val='';$('typed').textContent=' ';$('typed').className='typed px'}
+ else{const a=Q.a,opts=new Set([a]);if(Q.x){[a+Q.y,a-Q.y,a+Q.x,a-Q.x].forEach(v=>{if(v>=0&&opts.size<4&&Math.random()<.7)opts.add(v)})}
+  while(opts.size<4){const d=rnd(1,Math.max(3,Math.round(a*.15)));const v=a+(Math.random()<.5?-d:d);if(v>=0)opts.add(v)}
+  $('ans').innerHTML=[...opts].sort(()=>Math.random()-.5).map(v=>`<button data-v="${v}">${v}</button>`).join('')}
+ if(F.mode!=='speed'){hp($('meHp'),F.me,F.mmax);if(F.mode==='boss'){hp($('bossHp'),F.bhp,F.bmax);$('info').textContent=F.table?'Practice':'Level '+F.tier}
+  clearInterval(qTimer);const sec=F.table?0:TIERS[tier-1].sec*(Q.long?2:1);$('qtWrap').hidden=!sec;$('qtWrap').classList.remove('warn');
+  if(sec){const end=Date.now()+sec*1000;$('qt').style.width='100%';qTimer=setInterval(()=>{const left=end-Date.now();$('qt').style.width=Math.max(0,left/sec/10)+'%';$('qtWrap').classList.toggle('warn',left<4000);if(left<=0){clearInterval(qTimer);resolve(null)}},100)}}
+ else $('qtWrap').hidden=false;
+ $('combo').textContent=F.streak>=3?'COMBO ×2!':F.streak?'Streak '+F.streak:''};
+$('ans').onclick=e=>{const b=e.target.closest('[data-v]');if(b&&!F.lock)resolve(+b.dataset.v,b)};
+$('kpg').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'Fire!'].map(k=>`<button data-k="${k}" class="${k==='Fire!'?'fire':''}" aria-label="${k==='⌫'?'Delete':k}">${k}</button>`).join('');
+const kpKey=k=>{if(!F||F.lock||!F.typed)return;if(k==='⌫')F.val=F.val.slice(0,-1);else if(k==='Fire!'){if(F.val!=='')resolve(+F.val);return}else if(F.val.length<6)F.val+=k;$('typed').textContent=F.val||' ';beep(500,.04)};
+$('kpg').onclick=e=>{const b=e.target.closest('[data-k]');if(b)kpKey(b.dataset.k)};
+addEventListener('keydown',e=>{if($('fightView').hidden||!F||!F.typed||!$('pinbg').hidden)return;if(/^[0-9]$/.test(e.key))kpKey(e.key);else if(e.key==='Backspace')kpKey('⌫');else if(e.key==='Enter')kpKey('Fire!')});
+const hitFx=(dmg)=>{const ar=$('arena'),d=document.createElement('div');d.className='dart';ar.appendChild(d);
+ setTimeout(()=>{d.remove();$('bossC').classList.remove('shake');void $('bossC').offsetWidth;$('bossC').classList.add('shake');const p=document.createElement('div');p.className='pop px';p.textContent=dmg;ar.appendChild(p);setTimeout(()=>p.remove(),900)},420)};
+const ouchFx=()=>{$('meC').classList.remove('shake');void $('meC').offsetWidth;$('meC').classList.add('shake');beep(140,.25,'sawtooth')};
+const hintFor=Q=>Q.x&&Q.x<=12&&Q.y<=12?`${Q.x} × ${Q.y} means ${Q.x} groups of ${Q.y}: `+Array.from({length:Q.x},(_,i)=>(i+1)*Q.y).join(', ')+` → ${Q.a}`:(Q.hint||`The answer was ${Q.a}.`);
+const resolve=(val,btn)=>{if(F.lock)return;F.lock=true;clearInterval(qTimer);F.total++;const Q=F.Q,ok=val===F.a;S.st.qa++;if(ok)S.st.qc++;
+ if(Q.x){const fk=[Q.x,Q.y].sort((m,n)=>m-n).join('x');S.weak=S.weak||{};if(ok&&S.weak[fk]){S.weak[fk]--;if(S.weak[fk]<=0)delete S.weak[fk]}if(!ok)S.weak[fk]=2;save()}
+ if(F.typed)$('typed').className='typed px '+(ok?'ok':'bad');
+ else{if(btn)btn.classList.add(ok?'ok':'bad');[...$('ans').children].forEach(x=>{if(+x.dataset.v===F.a)x.classList.add('ok')})}
+ if(ok){F.right++;F.streak++;beep(988,.08);setTimeout(()=>beep(660,.1),80)}else{F.streak=0;ouchFx()}
+ const why=(val===null?'Too slow! ':'Ouch! ')+hintFor(Q);
+ if(F.mode==='speed'){if(ok){F.score++;$('msg').textContent='+1'}else $('msg').textContent=`${Q.q} = ${Q.a}`;setTimeout(()=>{if(F.mode==='speed'&&Date.now()<F.endAt)next()},ok?250:1100);return}
+ if(F.mode==='tower'){if(ok){hitFx('Floor '+F.floor+' ✓');F.floor++;$('msg').textContent=F.floor%4===1?'New section! Questions get harder now.':['Up you go!','Nice climb!','Keep going, Boss!'][rnd(0,2)]}else{F.me--;$('msg').textContent=why}
+  hp($('meHp'),F.me,F.mmax);setTimeout(()=>{if(F.me<=0)endTower();else next()},ok?800:(Q.long||Q.hint||Q.x?3600:1800));return}
+ if(ok){const dmg=F.streak>=3?2:1;F.bhp=Math.max(0,F.bhp-dmg);hitFx('-'+dmg);$('msg').textContent=dmg>1?'COMBO HIT! Double damage!':['Direct hit!','Boom!','Nice shot, Boss!','Bullseye!'][rnd(0,3)]}
+ else{F.me--;$('msg').textContent=why}
+ hp($('bossHp'),F.bhp,F.bmax);hp($('meHp'),F.me,F.mmax);
+ setTimeout(()=>{if(F.bhp<=0)endBoss(true);else if(F.me<=0)endBoss(false);else next()},ok?750:(Q.long||Q.hint||Q.x?3800:1800))};
+$('flee').onclick=()=>{stopTimers();if(F&&F.mode==='speed')return endSpeed();if(F&&F.mode==='tower')return endTower();showPick()};
+const battleCoins=n=>{const d=today();if(!S.bc||S.bc.day!==d)S.bc={day:d,n:0};const g=Math.max(0,Math.min(n,25-S.bc.n));S.bc.n+=g;return g};
+const endView=(art,html,again)=>{stopTimers();views('endView');const v=$('endView');v.innerHTML=`<div class="art" id="endC" style="width:120px;margin:0 auto"></div>${html}<div class="row"><button class="btn" id="again">Play again</button><button class="btn g" id="back">Back to bosses</button></div>`;draw($('endC'),art);$('again').onclick=again;$('back').onclick=showPick};
+const endBoss=win=>{const b=F.boss,t=F.tier,acc=Math.round(F.right/F.total*100),rw=reward(b.id,t),f=F;S.tier=S.tier||{};let line;
+ if(win&&f.table){S.tw=S.tw||{};S.tw[f.table]=(S.tw[f.table]||0)+1;const c=battleCoins(2);addXP(15,c);line=`×${f.table} table beaten! +15 XP${c?' · +'+c+' coins':''}`}
+ else if(win){S.wins[b.id]=(S.wins[b.id]||0)+1;const first=(S.tier[b.id]||0)<t;if(first)S.tier[b.id]=t;const c=first?rw.first:battleCoins(3);addXP(first?rw.xp:Math.round(rw.xp/2),c);
+  line=first?`LEVEL ${t} CLEARED! +${rw.xp} XP · +${c} coins${t<5?`<br>Level ${t+1} is unlocked!`:'<br>All 5 levels beaten. You are a legend!'}`:`+${Math.round(rw.xp/2)} XP${c?' · +'+c+' coins':' · daily battle coins used up'}`}
+ else addXP(5);
+ if(win)tune([523,659,784,1047,784,1047]);else tune([392,330,262]);
+ endView(b.id,win?`<h2 class="px">VICTORY!</h2><p>You beat ${b.name}${f.table?'':' level '+t}! ${acc}% correct<br>${line}</p>`:`<h2 class="px">So close!</h2><p>${b.name} had ${f.bhp} health left. +5 XP for training.<br>Watch the hints. They show you how to solve it.</p>`,()=>f.table?startBoss(b,1,f.table):startBoss(b,t))};
+const endSpeed=()=>{if(F.done)return;F.done=1;const f=F;S.best=S.best||{};const prev=S.best[f.op]||0,nb=f.score>prev;if(nb)S.best[f.op]=f.score;const c=nb&&prev?battleCoins(5):0;addXP(Math.min(40,f.score*2),c);tune(nb?[523,659,784,1047]:[392,523]);
+ endView('clock',`<h2 class="px">${nb?'NEW BEST!':'Time!'}</h2><p>You got <b>${f.score}</b> right in 60 seconds.<br>Best: ${S.best[f.op]} · +${Math.min(40,f.score*2)} XP${c?' · +'+c+' coins':''}</p>`,()=>startSpeed(f.op))};
+const endTower=()=>{if(F.done)return;F.done=1;const f=F,reached=f.floor-1,prev=S.towerBest||0,nb=reached>prev;if(nb)S.towerBest=reached;const c=nb?battleCoins(Math.min(15,reached-prev)):0;addXP(Math.min(60,reached*3),c);tune(nb?[523,659,784,1047]:[392,330,262]);
+ endView('tower',`<h2 class="px">${nb?'NEW RECORD!':'Tower over'}</h2><p>You climbed <b>${reached}</b> floor${reached===1?'':'s'}.<br>Best: ${S.towerBest||0} · +${Math.min(60,reached*3)} XP${c?' · +'+c+' coins':''}</p>`,startTower)};
 
 /* boot */
+window.CB={GEN,get F(){return F}};
 const drawHero=()=>{draw($('heroC'),'hero');draw($('logoC'),'hero','40 22 120 130')};
 drawHero();renderM();hq();stats();
 if(location.hash==='#battle')tab('battle');
 if(!S.toured&&!S.xp)setTimeout(startTour,600);
+season2();
 addEventListener('hashchange',()=>tab(location.hash==='#battle'?'battle':'hq'));
 /* optional sync across devices */
 (async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db');if(!db)return;const ref=db.doc('state/crosboss');
