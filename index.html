@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="CrosBoss">
 <meta name="theme-color" content="#0a1d20">
 <title>CrosBoss3000</title>
-<meta name="claude:search" content="A kid's personal home base app with a daily mission checklist, XP levels, coins, a birthday countdown and daily video and target-practice challenges. It also has a math boss battle game where you answer addition, subtraction, multiplication and division questions to defeat cartoon bosses, with five levels each plus a speed run and an endless tower. It looks like a teal cartoon game screen with orange and lime accents, starring a cartoon kid in round glasses and cartoon bosses, with five levels each plus a speed run and an endless tower.">
+<meta name="claude:search" content="A kid's personal home base app with a daily mission checklist, XP levels, coins, a birthday countdown and daily video and target-practice challenges. It also has a math boss battle game where you answer addition, subtraction, multiplication and division questions to defeat cartoon bosses, with five levels each plus a speed run and an endless tower. It looks like a teal cartoon game screen with orange and lime accents, starring a cartoon kid you can customise, and cartoon bosses, with five levels each plus a speed run and an endless tower.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -181,6 +181,21 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
 .ifoot{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:760px;margin:12px auto 0;width:100%}
 .idots{display:flex;gap:8px}.idots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.4)}.idots i.on{background:#fff;width:28px;border-radius:99px}
 .ibtns{display:flex;gap:10px}
+.who{font:700 15px Fredoka,sans-serif;color:var(--xp);margin-top:2px}
+.cb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:12px;overflow:auto}
+.cbbox{background:var(--panel);border-radius:24px;width:min(860px,100%);max-height:calc(100dvh - 24px);display:grid;grid-template-columns:240px 1fr;grid-template-rows:1fr auto;overflow:hidden}
+.cbprev{background:radial-gradient(ellipse 90% 30% at 50% 100%,#5fbf4a 0 60%,transparent 61%),linear-gradient(#1d5e7a,#2d8a8f);display:grid;align-content:center;justify-items:center;padding:16px;text-align:center}
+.cbprev .art{width:180px}.cbprev h2{font-size:20px;margin:6px 0 0;color:#fff}
+.cbopts{overflow:auto;padding:16px 18px}
+.cbsec{margin-bottom:14px}.cbsec h3{margin:0 0 8px;font:700 16px Fredoka,sans-serif}
+.cbrow{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.sw[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+.chipb{background:var(--panel2);border-radius:12px;padding:8px 12px;min-height:44px;font-weight:800}
+.chipb[aria-pressed=true]{background:var(--gold);color:#000}
+.cbfoot{grid-column:1/-1;display:flex;justify-content:flex-end;gap:10px;padding:12px 16px;background:var(--edge)}
+label.btn{display:inline-flex;align-items:center;cursor:pointer}
+@media(max-width:620px){.cbbox{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}.cbprev{padding:10px;grid-template-columns:90px 1fr;gap:12px;text-align:left}.cbprev .art{width:90px}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#000;border:0;border-radius:20px;padding:14px 18px;font-size:16px;z-index:9;display:none;text-align:center;max-width:90vw}
 .note{color:var(--dim);font-size:19px;margin-top:20px}
 [hidden]{display:none!important}
@@ -192,7 +207,7 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
 <header>
  <div class="wrap">
   <div class="top">
-   <div class="logo"><div class="art" id="logoC"></div><h1 class="px">CrosBoss<b>3000</b></h1></div>
+   <div class="logo"><div class="art" id="logoC"></div><div><h1 class="px">CrosBoss<b>3000</b></h1><div class="who" id="who" hidden></div></div></div>
    <div class="stats">
     <div class="chip px"><span class="coin"></span><span id="coins">0</span></div>
     <div class="chip px">🏆<span id="wins">0</span></div>
@@ -219,6 +234,7 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
     <div>
      <div class="px hi" id="hello">Welcome back, Boss.</div>
      <p id="today"></p>
+     <button class="btn g" id="editMe" style="margin-top:12px">Edit my character</button>
     </div>
    </div>
 
@@ -340,6 +356,16 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
  <h2 class="px" id="hsT">Need help?</h2>
  <div style="display:grid;gap:10px;margin-top:10px"><button class="btn" id="hsIntro">Watch the intro</button><button class="btn" id="hsTour">Show me around</button><button class="btn g" id="hsX">Close</button></div>
 </div></div>
+<div class="cb" id="cb" hidden role="dialog" aria-modal="true" aria-labelledby="cbT">
+ <div class="cbbox">
+  <div class="cbprev"><div class="art" id="cbArt"></div><h2 class="px" id="cbT">Make your character</h2></div>
+  <div class="cbopts">
+   <div id="cbFace"></div>
+   <div id="cbAll"></div>
+  </div>
+  <div class="cbfoot"><button class="btn g" id="cbCancel">Cancel</button><button class="btn" id="cbSave">Save my character</button></div>
+ </div>
+</div>
 <div class="tour" id="tour" hidden>
  <div class="spot" id="spot"></div>
  <div class="tip" role="dialog" aria-live="polite" aria-labelledby="tipT">
@@ -367,7 +393,7 @@ const DEF_R=[['15 min extra screen time',150],['Pick what\'s for dinner',250],['
 let S={xp:0,coins:0,wins:{},missions:DEF_M.map((n,i)=>({id:'m'+i,n})),day:'',done:[],rewards:DEF_R.map(([n,c],i)=>({id:'r'+i,n,c})),reqs:[],pin:'',bonusDay:''};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
 S.rewards=S.rewards||DEF_R.map(([n,c],i)=>({id:'r'+i,n,c}));S.reqs=S.reqs||[];
-S.st=S.st||{md:0,qa:0,qc:0,earned:0,spent:0};
+S.st=S.st||{md:0,qa:0,qc:0,earned:0,spent:0};if(S.look&&S.look.photo)delete S.look.photo;
 if(!S.mig3){S.mig3=1;if(S.xp||S.coins){const tw=S.tw||{};S.season2={coins:S.coins,xp:S.xp,lvl:Math.floor(S.xp/100)+1,wins:Object.assign({},S.wins||{}),tables:Object.keys(tw).length,reqs:(S.reqs||[]).length,date:Date.now(),seen:0};Object.assign(S,{xp:0,coins:0,wins:{},tier:{},tw:{},weak:{},best:{},towerBest:0,reqs:[],done:[],day:'',bonusDay:'',bc:null})}}
 if(!S.mig2){S.mig2=1;S.tier=S.tier||{};for(const k in S.wins||{})if(S.wins[k]>0&&!S.tier[k])S.tier[k]=1;
  const NP={'15 min extra screen time':[50,150],"Pick what's for dinner":[80,250],'Stay up 15 min later':[60,200],'Pick the family movie':[70,220],'Dessert of your choice':[40,120],'Blaster battle with a parent':[30,100],'Pick a weekend adventure':[150,500]};
@@ -384,7 +410,27 @@ ART.phantom="<ellipse cx=\"100\" cy=\"190\" rx=\"56\" ry=\"7\" fill=\"#000\" opa
 ART.wizard="<ellipse cx=\"100\" cy=\"192\" rx=\"64\" ry=\"7\" fill=\"#000\" opacity=\".25\"/><path d=\"M60 190L74 100h52l14 90z\" fill=\"#2d6cdf\"/><path d=\"M70 150l-12 40h24zM130 150l12 40h-24z\" fill=\"#1c4597\"/><path d=\"M130 120q20 4 26-10\" stroke=\"#2d6cdf\" stroke-width=\"14\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M152 70v60\" stroke=\"#8a5a3c\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"152\" cy=\"64\" r=\"11\" fill=\"#45d4e6\"/><circle cx=\"100\" cy=\"88\" r=\"28\" fill=\"#f1c7a0\"/><path d=\"M72 96q28 76 56 0q-8 14-28 14t-28-14z\" fill=\"#eef2f5\"/><path d=\"M62 70L100 6l38 64z\" fill=\"#1c4597\"/><ellipse cx=\"100\" cy=\"70\" rx=\"46\" ry=\"10\" fill=\"#2d6cdf\"/><path d=\"M96 30l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z\" fill=\"#ffd23f\"/><circle cx=\"112\" cy=\"52\" r=\"3\" fill=\"#ffd23f\"/><circle cx=\"88\" cy=\"48\" r=\"2\" fill=\"#ffd23f\"/><circle cx=\"90\" cy=\"86\" r=\"4\" fill=\"#2a1a10\"/><circle cx=\"110\" cy=\"86\" r=\"4\" fill=\"#2a1a10\"/><path d=\"M84 78l10 2M116 78l-10 2\" stroke=\"#eef2f5\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"rotate(-10 73 133)\"><rect x=\"56\" y=\"120\" width=\"34\" height=\"26\" rx=\"3\" fill=\"#ff7a1a\"/><path d=\"M73 122v24\" stroke=\"#c4550a\" stroke-width=\"3\"/></g>";
 ART.tower="<rect x=\"60\" y=\"40\" width=\"80\" height=\"150\" fill=\"#5b6770\"/><path d=\"M60 40V20h16v10h16V20h16v10h16V20h16v20z\" fill=\"#5b6770\"/><rect x=\"88\" y=\"150\" width=\"24\" height=\"40\" rx=\"12\" fill=\"#2a1a10\"/><rect x=\"80\" y=\"60\" width=\"14\" height=\"20\" rx=\"7\" fill=\"#ffd23f\"/><rect x=\"106\" y=\"60\" width=\"14\" height=\"20\" rx=\"7\" fill=\"#ffd23f\"/><rect x=\"80\" y=\"104\" width=\"14\" height=\"20\" rx=\"7\" fill=\"#ffd23f\"/><rect x=\"106\" y=\"104\" width=\"14\" height=\"20\" rx=\"7\" fill=\"#ffd23f\"/><path d=\"M100 20V2l22 8-22 8\" fill=\"#ff4d5e\"/><path d=\"M66 90h68M66 140h68\" stroke=\"#4b555c\" stroke-width=\"3\"/>";
 ART.clock="<circle cx=\"100\" cy=\"100\" r=\"80\" fill=\"#ff7a1a\"/><circle cx=\"100\" cy=\"100\" r=\"64\" fill=\"#fff8ec\"/><path d=\"M100 100V54M100 100l30 18\" stroke=\"#1d1d24\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"100\" r=\"7\" fill=\"#1d1d24\"/><path d=\"M100 42v8M158 100h-8M100 158v-8M42 100h8\" stroke=\"#1d1d24\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M40 30l24 18M160 30l-24 18\" stroke=\"#ff7a1a\" stroke-width=\"14\" stroke-linecap=\"round\"/>";
-const draw=(el,name,crop)=>{el.innerHTML=`<svg viewBox="${crop||(name==='hero'?'0 0 200 260':'0 0 200 200')}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${name==='hero'?'Crosby':name}">${ART[name]}</svg>`};
+/* character maker: players customise their own look; Crosby stays the intro host ('crosby') */
+const LOOK0={skin:'#f1c7a0',hair:'bangs',hairC:'#3b2516',glasses:'#8a5528',shirt:'#1b2238',pants:'#8a5a3c',hat:'none'};
+const shade=(h,f)=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(f<0?v*(1+f):v+(255-v)*f));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+const HAIRS={
+ bangs:(H,h)=>`<path d="M42 104C34 44 66 24 100 24C134 24 166 44 158 104L152 86H48Z" fill="${H}"/><path d="M46 66Q100 34 154 66L154 86L146 80L138 88L128 80L118 88L108 80L98 88L88 80L78 88L68 80L58 88L48 82Z" fill="${H}"/><path d="M58 52q40-22 84 0M70 40q24-10 48-4" stroke="${h}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M84 60l-4 18M104 58l-2 20M122 60l2 18" stroke="${h}" stroke-width="3" stroke-linecap="round"/>`,
+ short:(H,h)=>`<path d="M44 92C38 40 70 26 100 26C130 26 162 40 156 92L150 70L140 60L128 66L116 54L104 64L92 52L80 64L68 56L58 70L50 70Z" fill="${H}"/><path d="M70 44q30-14 60 0" stroke="${h}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ long:(H,h)=>`<path d="M36 150C22 50 64 22 100 22C136 22 178 50 164 150H150L152 86H48L50 150Z" fill="${H}"/><path d="M46 74Q86 28 154 62L152 84Q112 58 58 86Z" fill="${H}"/><path d="M60 50q40-22 84 0" stroke="${h}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ curly:(H,h)=>`<g fill="${H}"><circle cx="58" cy="66" r="20"/><circle cx="78" cy="44" r="22"/><circle cx="104" cy="36" r="23"/><circle cx="130" cy="44" r="21"/><circle cx="146" cy="66" r="18"/><circle cx="48" cy="88" r="13"/><circle cx="152" cy="88" r="13"/><circle cx="92" cy="62" r="16"/><circle cx="118" cy="62" r="16"/></g><g fill="none" stroke="${h}" stroke-width="3"><circle cx="80" cy="44" r="8"/><circle cx="118" cy="40" r="8"/><circle cx="60" cy="68" r="7"/></g>`,
+ buzz:(H,h)=>`<path d="M46 88C42 46 70 32 100 32C130 32 158 46 154 88Q100 62 46 88Z" fill="${H}" opacity=".92"/>`};
+const HATS={none:()=>'',
+ cap:()=>`<path d="M44 80Q44 24 100 22Q156 24 156 80Q100 66 44 80Z" fill="#c23a3a"/><path d="M118 78Q168 70 180 86Q150 92 116 86Z" fill="#9c2525"/><circle cx="100" cy="24" r="5" fill="#9c2525"/>`,
+ beanie:()=>`<path d="M42 82q-2-58 58-60q60 2 58 60z" fill="#8f9499"/><rect x="40" y="66" width="120" height="22" rx="10" fill="#7a7f85"/><rect x="86" y="68" width="28" height="18" rx="2" fill="#f3efe6"/>`,
+ crown:()=>`<path d="M64 46L58 10L82 30L100 2L118 30L142 10L136 46Z" fill="#ffd23f" stroke="#c9971a" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="24" r="5" fill="#ff4d5e"/>`,
+ band:()=>`<path d="M46 66Q100 42 154 66L154 76Q100 54 46 76Z" fill="#ff4d5e"/>`};
+const heroSVG=(L)=>{L=Object.assign({},LOOK0,L||S.look||{});const b=ART.hero,iH=b.indexOf('<!-- head -->'),iG=b.indexOf('<!-- glasses -->'),iE=b.indexOf('<!-- eyes -->');
+ const sk=L.skin,rep=t=>t.split('#f1c7a0').join(sk).split('#e8b78f').join(shade(sk,-.06)).split('#d99a72').join(shade(sk,-.18)).split('#1b2238').join(L.shirt).split('#0c1020').join(shade(L.shirt,-.4)).split('#8a5a3c').join(L.pants).split('#6b4229').join(shade(L.pants,-.25));
+ const body=rep(b.slice(0,iH));
+ const head=rep(b.slice(iH,b.indexOf('<path d="M42 104C34',iH)));
+ const glasses=L.glasses==='none'?'':b.slice(iG,iE).split('#8a5528').join(L.glasses);
+ return body+head+HAIRS[L.hair](L.hairC,shade(L.hairC,.18))+HATS[L.hat]()+glasses+rep(b.slice(iE))};
+const draw=(el,name,crop,look)=>{const h=name==='hero'||name==='crosby';el.innerHTML=`<svg viewBox="${crop||(h?'0 0 200 260':'0 0 200 200')}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${name==='crosby'?'Crosby':name==='hero'?'Your character':name}">${name==='hero'?heroSVG(look):name==='crosby'?ART.hero:ART[name]}</svg>`};
 
 /* math */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -570,31 +616,52 @@ const season2=()=>{const z=S.season2;if(!z||z.seen)return;
 /* intro: the host (the kid who made the app) welcomes new players. Change HOST for another kid's copy. */
 const HOST={name:'Crosby',app:'CrosBoss3000'};
 const INTRO=[
- {art:()=>`<div class="art host" data-s="hero"></div>`,t:`Hi, I'm ${HOST.name}!`,p:`And this is my app, <b>${HOST.app}</b>. I made it to help kids get stuff done, get WAY better at math, and have fun doing it. Let me show you!`},
+ {art:()=>`<div class="art host" data-s="crosby"></div>`,t:`Hi, I'm ${HOST.name}!`,p:`And this is my app, <b>${HOST.app}</b>. I made it to help kids get stuff done, get WAY better at math, and have fun doing it. Let me show you!`},
  {art:()=>`<div class="irow"><div class="ichip"><span class="box">✓</span>Make your bed</div><div class="ichip"><span class="box">✓</span>Read for 20 minutes</div><div class="ichip">⭐ Level up!</div></div>`,t:'Be the boss of your day',p:'Check off your daily missions to earn XP and coins. Every 100 XP you level up and unlock a cooler rank. Can you reach the top rank?'},
  {art:()=>`<div class="irow">${['slime','golem','ninja','phantom','mega'].map(id=>`<div class="art" data-s="${id}"></div>`).join('')}</div>`,t:'Battle math bosses',p:'Every boss uses a different kind of math, and each one has 5 levels. Start with the Skill Check so the bosses are just right for you. Not too easy, not too hard.'},
  {art:()=>`<div class="irow"><div class="ichip"><span class="coin"></span>Extra screen time</div><div class="ichip"><span class="coin"></span>Pick dinner</div><div class="ichip"><span class="coin"></span>Pick the movie</div></div>`,t:'Earn real rewards',p:'Spend your coins in the shop on real stuff. A grown-up says OK, and it is yours. So the more you do, the more you get!'},
- {art:()=>`<div class="art host" data-s="hero"></div>`,t:'Make it your own',p:'This app is YOURS now. Your grown-up can set your own missions and rewards. What should the app call you?',name:1},
+ {art:()=>`<div class="art host" data-s="hero"></div>`,t:'Make it your own',p:'This app is YOURS now. Type your name, then make your own character! Your grown-up can set your missions and rewards too.',name:1},
  {art:()=>`<div class="irow"><div class="art" data-s="hero" style="width:min(150px,32vw)"></div><div class="art" data-s="mega" style="width:min(120px,26vw)"></div></div>`,t:()=>`Ready, ${S.name||'Boss'}?`,p:'Tap the orange ? button any time to watch this again or get a tour. Now let\'s go be the boss!',last:1}];
 let ii=0;
 const iShow=()=>{const sl=INTRO[ii],t=typeof sl.t==='function'?sl.t():sl.t;
- $('iSlide').innerHTML=`${sl.art()}<div class="bubble"><h2>${esc(t)}</h2><p>${sl.p}</p>${sl.name?`<input class="iname" id="iName" maxlength="16" placeholder="Your name" aria-label="Your name" value="${esc(S.name||'')}">`:''}</div>`;
+ $('iSlide').innerHTML=`${sl.art()}<div class="bubble"><h2>${esc(t)}</h2><p>${sl.p}</p>${sl.name?`<input class="iname" id="iName" maxlength="16" placeholder="Your name" aria-label="Your name" value="${esc(S.name||'')}"><div><button class="btn" id="iMake" style="margin-top:12px">Make my character</button></div>`:''}</div>`;
  $('iSlide').style.animation='none';void $('iSlide').offsetWidth;$('iSlide').style.animation='';
  document.querySelectorAll('#iSlide .art').forEach(a=>draw(a,a.dataset.s));
  $('iDots').innerHTML=INTRO.map((_,k)=>`<i class="${k===ii?'on':''}"></i>`).join('');
  $('iBack').style.visibility=ii?'visible':'hidden';$('iNext').textContent=sl.last?"Let's go!":'Next';$('iSkip').hidden=!!sl.last;
- const nm=$('iName');if(nm){nm.oninput=()=>{S.name=nm.value.trim().slice(0,16);save();greet()};nm.onkeydown=e=>{if(e.key==='Enter')$('iNext').click()}}
+ const mk=$('iMake');if(mk)mk.onclick=()=>openMaker(()=>{iShow()});
+ const nm=$('iName');if(nm){nm.oninput=()=>{S.name=nm.value.trim().slice(0,16);save();greet();whoLine()};nm.onkeydown=e=>{if(e.key==='Enter')$('iNext').click()}}
  beep(ii?660:523,.08)};
-const startIntro=()=>{ii=0;$('intro').hidden=false;iShow();$('iNext').focus()};
+const startIntro=()=>{if(!$('cb').hidden)return;ii=0;$('intro').hidden=false;iShow();$('iNext').focus()};
 const endIntro=()=>{$('intro').hidden=true;const first=!S.introSeen;S.introSeen=1;save();greet();if(first){if(!S.toured)setTimeout(startTour,400);else season2()}};
 $('iNext').onclick=()=>{if(ii<INTRO.length-1){ii++;iShow()}else{tune([523,659,784,1047]);endIntro()}};
 $('iBack').onclick=()=>{if(ii){ii--;iShow()}};
 $('iSkip').onclick=endIntro;
-addEventListener('keydown',e=>{if($('intro').hidden||e.target.id==='iName')return;if(e.key==='ArrowRight')$('iNext').click();else if(e.key==='ArrowLeft')$('iBack').click();else if(e.key==='Escape')endIntro()});
+addEventListener('keydown',e=>{if($('intro').hidden||!$('cb').hidden||e.target.id==='iName')return;if(e.key==='ArrowRight')$('iNext').click();else if(e.key==='ArrowLeft')$('iBack').click();else if(e.key==='Escape')endIntro()});
 const greet=()=>{const h=new Date().getHours();$('hello').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+(S.name||'Boss')+'.'};
 $('hsIntro').onclick=()=>{$('helpSheet').hidden=true;startIntro()};
 $('hsTour').onclick=()=>{$('helpSheet').hidden=true;startTour()};
 $('hsX').onclick=()=>{$('helpSheet').hidden=true};
+
+/* character maker UI */
+const OPT={skin:['#ffe0c4','#f1c7a0','#e0ac69','#c68642','#8d5524','#5c3a21'],hairC:['#1d1d24','#3b2516','#6b4229','#a0522d','#d9a441','#f2d27a','#c23a3a','#2d6cdf','#9b6bd6'],
+ shirt:['#1b2238','#2d6cdf','#c23a3a','#3f9e5a','#ff7a1a','#9b6bd6','#ffd23f','#e8e8e8','#1d1d24'],pants:['#8a5a3c','#2d3b55','#1d1d24','#5b6770','#3f6b3a','#c9b28a'],
+ glasses:['none','#8a5528','#1d1d24','#c23a3a','#2d6cdf'],hair:[['bangs','Bangs'],['short','Spiky'],['long','Long'],['curly','Curly'],['buzz','Buzz cut']],hat:[['none','No hat'],['cap','Cap'],['beanie','Beanie'],['band','Headband'],['crown','Crown']]};
+let LK=null,cbAfter=null;
+const sws=(k,label)=>`<div class="cbsec"><h3>${label}</h3><div class="cbrow">${OPT[k].map(c=>c==='none'?`<button class="chipb" data-k="${k}" data-v="none" aria-pressed="${LK[k]==='none'}">None</button>`:`<button class="sw" style="background:${c}" data-k="${k}" data-v="${c}" aria-label="${label} ${c}" aria-pressed="${LK[k]===c}"></button>`).join('')}</div></div>`;
+const chips=(k,label)=>`<div class="cbsec"><h3>${label}</h3><div class="cbrow">${OPT[k].map(([v,n])=>`<button class="chipb" data-k="${k}" data-v="${v}" aria-pressed="${LK[k]===v}">${n}</button>`).join('')}</div></div>`;
+const cbRender=()=>{draw($('cbArt'),'hero',null,LK);
+ $('cbFace').innerHTML=sws('skin','Skin')+chips('hair','Hair style')+sws('hairC','Hair color')+sws('glasses','Glasses');
+ $('cbAll').innerHTML=sws('shirt','Shirt')+sws('pants','Pants')+chips('hat','Hat')};
+const openMaker=after=>{LK=Object.assign({},LOOK0,S.look||{});delete LK.photo;cbAfter=after||null;$('cb').hidden=false;cbRender();$('cbSave').focus()};
+$('cb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;LK[b.dataset.k]=b.dataset.v;cbRender();beep(620,.05)};
+const hexRGB=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
+const nearest=(rgb,list)=>list.filter(c=>c[0]==='#').reduce((best,c)=>{const q=hexRGB(c),d=(q[0]-rgb[0])**2+(q[1]-rgb[1])**2+(q[2]-rgb[2])**2;return d<best[1]?[c,d]:best},['',1e9])[0];
+const median=px=>{if(!px.length)return null;const m=k=>px.map(p=>p[k]).sort((a,b)=>a-b)[px.length>>1];return[m(0),m(1),m(2)]};
+$('cbCancel').onclick=()=>{$('cb').hidden=true;if(cbAfter)cbAfter()};
+$('cbSave').onclick=()=>{delete LK.photo;S.look=LK;try{save()}catch(e){}$('cb').hidden=true;drawHero();tune([523,659,784]);toast('Looking good, '+(S.name||'Boss')+'!');if(cbAfter)cbAfter()};
+$('editMe').onclick=()=>openMaker();
+const whoLine=()=>{const w=$('who');w.hidden=!S.name;w.textContent=S.name?S.name+"'s HQ":''};
 
 const hq=()=>{
  const d=new Date(),h=d.getHours();
@@ -739,7 +806,7 @@ $('redoSk').onclick=()=>{S.placed=0;save();toast('Skill Check reset. He will see
 
 /* boot */
 window.CB={GEN,get F(){return F},get TS(){return TS}};
-const drawHero=()=>{draw($('heroC'),'hero');draw($('logoC'),'hero','40 22 120 130')};
+const drawHero=()=>{draw($('heroC'),'hero');draw($('logoC'),'hero','40 22 120 130');whoLine()};
 drawHero();renderM();hq();stats();
 if(location.hash==='#battle')tab('battle');
 if(!S.introSeen)setTimeout(startIntro,300);
