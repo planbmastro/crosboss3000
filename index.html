@@ -118,6 +118,15 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
 .kpg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpg button{background:var(--panel2);border-radius:16px;min-height:60px;font:700 26px Fredoka,sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.25)}
 .kpg .fire{background:var(--hot);color:#000;font-size:20px}
 .typed.ok{background:var(--xp);color:#000}.typed.bad{background:var(--red)}
+.skc{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:center;margin-bottom:6px;background:var(--panel2)}
+.skc h2{margin:0 0 4px;font-size:22px}.skc p{margin:0 0 10px;color:var(--dim)}
+.skres{display:grid;gap:8px;margin:14px 0;text-align:left}.skres div{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-weight:800}
+.skres .bar{height:16px;border-radius:99px;background:#0a1d20;overflow:hidden}.skres .bar i{display:block;height:100%;background:var(--xp);border-radius:99px}
+.tprog{height:10px;border-radius:99px;background:#0a1d20;overflow:hidden;margin-bottom:10px}.tprog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.mlv{display:grid;gap:6px}.mlv div{display:flex;gap:8px;align-items:center;background:#0b2023;border-radius:14px;padding:6px 10px}
+.mlv span{flex:1;font-weight:800}.mlv b{min-width:70px;text-align:center;color:var(--gold);font:700 18px Fredoka,sans-serif}
+.mlv button{width:44px;height:44px;border-radius:12px;background:var(--panel2);font:700 22px Fredoka,sans-serif}
+@media(max-width:520px){.skres div{grid-template-columns:110px 1fr 56px}.skc{grid-template-columns:64px 1fr}}
 .end{text-align:center;padding:24px 10px}
 .end h2{font-size:clamp(18px,5vw,30px);color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.35)}
 .end p{font-size:18px}
@@ -240,6 +249,10 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
    <div id="pOpenView" hidden>
     <h3>Progress report</h3><div id="report" class="report"></div>
     <h3>Waiting for your OK</h3><div id="pend"></div>
+    <h3>Math levels</h3>
+    <p class="sub" style="margin:0 0 8px">Highest boss level unlocked for each kind of math. Set by the Skill Check, or change it here.</p>
+    <div id="mlv" class="mlv"></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn g" id="redoSk">Ask him to redo the Skill Check</button></div>
     <h3>Missions</h3>
     <div class="edit" id="edit"></div>
     <div class="edit"><div><input id="newM" placeholder="New mission, e.g. Feed the dog" maxlength="40"><button class="btn" id="addM">Add</button></div></div>
@@ -256,7 +269,8 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
 
  <section id="battle" hidden>
   <div id="pickView">
-   <p style="margin-top:0;color:var(--dim)">Every boss has 5 levels. Beat a level to unlock the next one. Can you get all the stars?</p>
+   <div class="card skc" id="skc"></div>
+   <p style="color:var(--dim)">Every boss has 5 levels. Beat a level to unlock the next one. Can you get all the stars?</p>
    <div class="pick" id="pick"></div>
    <h2 class="px arcadeH">Arcade</h2>
    <div class="pick" id="arcade"></div>
@@ -272,6 +286,13 @@ details{margin-top:16px}summary{cursor:pointer;color:var(--dim);font-weight:800;
    </div>
    <div id="speedOps" hidden><div class="tables" id="ops"></div></div>
    <div class="row"><button class="btn g" id="lvBack">Back</button></div>
+  </div>
+  <div id="testView" class="card" hidden>
+   <div class="tprog"><i id="tBar"></i></div>
+   <div class="step" id="tStep"></div>
+   <div class="q px" id="tQ"></div>
+   <div class="kp"><div class="typed px" id="tTyped">&nbsp;</div><div class="kpg" id="tKp"></div></div>
+   <div class="row"><button class="btn g" id="tIdk">I don't know this one</button><button class="btn g" id="tQuit">Stop test</button></div>
   </div>
   <div id="fightView" hidden>
    <div class="arena" id="arena">
@@ -458,7 +479,7 @@ addEventListener('keydown',e=>{if($('pinbg').hidden)return;if(/^[0-9]$/.test(e.k
 const wrong=()=>{const b=document.querySelector('.pinbox');b.classList.remove('shake2');void b.offsetWidth;b.classList.add('shake2');beep(140,.2,'sawtooth');$('pinS').textContent='Wrong PIN. Try again.'};
 const setPin=(after)=>askPin('Make a parent PIN','Choose 4 numbers only grown-ups know.',a=>askPin('Type it again','Just to be sure.',b=>{if(a!==b){askPin('Make a parent PIN','They didn\'t match. Start over.',()=>{});setPin(after);return}S.pin=hash(a);save();closePin();toast('Parent PIN saved');after&&after()}));
 let lockT;
-const unlock=()=>{$('pLocked').hidden=true;$('pOpenView').hidden=false;renderReport();renderM();renderR();renderPend();clearTimeout(lockT);lockT=setTimeout(lock,10*60*1000)};
+const unlock=()=>{$('pLocked').hidden=true;$('pOpenView').hidden=false;renderReport();renderMlv();renderM();renderR();renderPend();clearTimeout(lockT);lockT=setTimeout(lock,10*60*1000)};
 const lock=()=>{$('pLocked').hidden=false;$('pOpenView').hidden=true;clearTimeout(lockT)};
 $('pOpen').onclick=()=>{if(!S.pin)return setPin(unlock);askPin('Parent PIN','Enter your 4-digit PIN.',v=>{if(hash(v)===S.pin){closePin();unlock()}else wrong()})};
 $('pLock').onclick=lock;
@@ -480,6 +501,7 @@ const TOUR=[
  {sel:'.stats',t:'Coins and trophies',p:'Your coins and how many bosses you have beaten show up here.',tab:'hq',art:'hero'},
  {sel:'#shop',t:'Coin shop',p:'Spend coins on real rewards like screen time or picking dinner. After you buy, show a parent so they can say OK.',tab:'hq',art:'hero'},
  {sel:'#t-battle',t:'Boss Battle',p:'This is where you fight bosses with math. Let\'s look!',tab:'hq',art:'mega'},
+ {sel:'#skc',t:'Skill Check',p:'Take the Skill Check first! It finds your math level, so bosses start at just the right level for you. Not too easy, not too hard.',tab:'battle',art:'wizard'},
  {sel:'#pick',t:'Pick a boss',p:'Each boss has 5 levels, and they get HARD. From level 3 you type the answer, and there is a timer. The Stone Golem also lets you practice one times table.',tab:'battle',art:'golem'},
  {sel:'#pick .boss',t:'How to win',p:'Tap the right answer to blast the boss. Get 3 right in a row for a COMBO and double damage! Wrong answers show you how to work it out, so you get better every time.',tab:'battle',art:'slime'},
  {sel:'#arcade',t:'Arcade',p:'Speed Run: answer as many as you can in 60 seconds. Endless Tower: climb as high as you can. Try to beat your best!',tab:'battle',art:'clock'},
@@ -509,7 +531,7 @@ addEventListener('keydown',e=>{if($('tour').hidden)return;if(e.key==='ArrowRight
 const renderReport=()=>{const st=S.st,T=S.tier||{},acc=st.qa?Math.round(st.qc/st.qa*100):0,nst=Object.values(T).reduce((a,b)=>a+b,0);
  const tiles=[[Math.floor(S.xp/100)+1,'Level ('+S.xp+' XP)'],[S.coins,'Coins now'],[nst+' / 35','Boss stars'],[st.md,'Missions done*'],[st.qc+' / '+st.qa,'Math answers right*'],[acc+'%','Accuracy*'],[S.towerBest||0,'Tower best floor'],[Math.max(0,...Object.values(S.best||{0:0})),'Speed Run best'],[st.earned,'Coins earned*'],[st.spent,'Coins spent*']];
  let h=tiles.map(([b,l])=>`<div><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('');
- h+=`<div class="wide"><span>Boss levels</span><br>${BOSSES.map(b=>esc(b.name)+' '+stars(b.id)).join('<br>')}</div>`;
+ h+=`<div class="wide"><span>Boss levels (stars = beaten · unlocked level)</span><br>${BOSSES.map(b=>esc(b.name)+' '+stars(b.id)+' · up to Lv '+Math.max(unlockOf(b.id),((S.tier||{})[b.id]||0)+1>5?5:Math.max(unlockOf(b.id),((S.tier||{})[b.id]||0)+1))).join('<br>')}</div>`+(S.placed?`<div class="wide"><span>Last Skill Check</span><br>${fmtD(S.placed)}</div>`:'');
  const w=Object.keys(S.weak||{});h+=`<div class="wide"><span>Tricky times-table facts right now</span><br>${w.length?w.map(k=>k.replace('x',' × ')).join(', '):'None. Nice!'}</div>`;
  const z=S.season2;if(z)h+=`<div class="wide"><span>Season 1 results, before the reset (${fmtD(z.date)})</span><br>Level ${z.lvl} · ${z.xp} XP · ${z.coins} coins · bosses beaten: ${Object.entries(z.wins).map(([k,v])=>{const b=BOSSES.find(x=>x.id===k);return (b?esc(b.name):esc(k))+' ×'+v}).join(', ')||'none'} · ${z.tables} times tables practiced · ${z.reqs} shop purchases</div>`;
  h+=`<div class="wide"><span>* Counted from the Season 2 update onward.</span></div>`;
@@ -540,10 +562,15 @@ $('t-battle').onclick=()=>{tab('battle');location.hash='battle'};
 
 /* battle */
 let F=null,qTimer=null,gTimer=null;
-const views=v=>['pickView','levelView','fightView','endView'].forEach(k=>$(k).hidden=k!==v);
+const views=v=>['pickView','levelView','fightView','endView','testView'].forEach(k=>$(k).hidden=k!==v);
+const SKILLS=[['slime','Adding & subtracting'],['golem','Multiplying'],['spider','Dividing'],['ninja','Missing numbers'],['phantom','Fractions'],['wizard','Word problems']];
+const megaUnlock=()=>{const u=S.unlock||{};return Math.max(1,Math.floor(SKILLS.reduce((a,[id])=>a+(u[id]||1),0)/SKILLS.length))};
+const unlockOf=id=>id==='mega'?((S.unlock||{}).mega||megaUnlock()):((S.unlock||{})[id]||1);
+const skillTier=id=>Math.max(1,unlockOf(id));
 const stopTimers=()=>{clearInterval(qTimer);clearInterval(gTimer);qTimer=gTimer=null};
 const ARCADE=[{id:'speed',name:'Speed Run',desc:'60 seconds on the clock. How many can you get right? Wrong answers just cost you time.',art:'clock'},{id:'tower',name:'Endless Tower',desc:'Climb floor by floor. It gets harder every 4 floors. 3 lives. How high can you go?',art:'tower'}];
-const showPick=()=>{stopTimers();views('pickView');S.tier=S.tier||{};
+const renderSkc=()=>{const done=S.placed;$('skc').innerHTML=`<div class="art" id="skArt"></div><div><h2 class="px">${done?'Skill Check done':'Skill Check'}</h2><p>${done?'Your bosses start at your level. Got better? Take it again to unlock harder levels.':'Take an 18-question test to find your math level. Bosses will start at the right level for you!'}</p><button class="btn" id="skGo">${done?'Retake Skill Check':'Start Skill Check'}</button></div>`;draw($('skArt'),'wizard');$('skGo').onclick=startTest};
+const showPick=()=>{stopTimers();views('pickView');S.tier=S.tier||{};renderSkc();
  $('pick').innerHTML=BOSSES.map(b=>`<button class="boss" data-b="${b.id}"><div class="art" data-s="${b.id}"></div><b class="px">${b.name}</b><span>${b.desc}</span><div class="stars" aria-label="${(S.tier[b.id]||0)} of 5 levels beaten">${stars(b.id)}</div></button>`).join('');
  $('arcade').innerHTML=ARCADE.map(a=>`<button class="boss" data-a="${a.id}"><div class="art" data-s="${a.art}"></div><b class="px">${a.name}</b><span>${a.desc}</span><em class="px">${a.id==='speed'?'Best: '+Math.max(0,...Object.values(S.best||{0:0})):'Best floor: '+(S.towerBest||0)}</em></button>`).join('');
  document.querySelectorAll('#pick .art,#arcade .art').forEach(c=>draw(c,c.dataset.s))};
@@ -552,7 +579,7 @@ $('arcade').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.d
 const reward=(id,t)=>({xp:20*t*(id==='mega'?2:1),first:10*t*(id==='mega'?2:1)});
 const showLevels=b=>{views('levelView');$('practice').hidden=b.id!=='golem';$('speedOps').hidden=true;$('levels').hidden=false;
  draw($('lvArt'),b.id);$('lvName').textContent=b.name;$('lvDesc').textContent=b.desc;const won=(S.tier||{})[b.id]||0;
- $('levels').innerHTML=[1,2,3,4,5].map(t=>{const rw=reward(b.id,t),lock=t>won+1;return `<button data-l="${t}" class="${t<=won?'won':''}" ${lock?'disabled':''}><b>Level ${t} ${t<=won?'★':lock?'🔒':''}</b><span>${tierNote(t)}</span><em>${t<=won?'+'+rw.xp+' XP':'First win: +'+rw.xp+' XP · +'+rw.first+' coins'}</em></button>`}).join('');
+ $('levels').innerHTML=[1,2,3,4,5].map(t=>{const rw=reward(b.id,t),lock=t>Math.max(won+1,unlockOf(b.id));return `<button data-l="${t}" class="${t<=won?'won':''}" ${lock?'disabled':''}><b>Level ${t} ${t<=won?'★':lock?'🔒':''}</b><span>${tierNote(t)}</span><em>${t<=won?'+'+rw.xp+' XP':'First win: +'+rw.xp+' XP · +'+rw.first+' coins'}</em></button>`}).join('');
  $('levels').onclick=e=>{const l=e.target.closest('[data-l]');if(l&&!l.disabled)startBoss(b,+l.dataset.l)};
  if(b.id==='golem'){S.tw=S.tw||{};$('tables').innerHTML=[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<button data-t="${n}">×${n}${S.tw[n]?`<small>★${S.tw[n]}</small>`:''}</button>`).join('');
   $('tables').onclick=e=>{const x=e.target.closest('[data-t]');if(x)startBoss(b,1,+x.dataset.t)};
@@ -574,7 +601,7 @@ const startTower=()=>{F={mode:'tower',floor:1,me:3,mmax:3,streak:0,right:0,total
 const towerTier=()=>Math.min(5,1+Math.floor((F.floor-1)/4));
 const next=()=>{F.lock=false;let Q,tier=1;
  if(F.mode==='boss'){tier=F.tier;Q=F.table?GEN.golem(1,F.table):GEN[F.boss.id](tier)}
- else if(F.mode==='speed'){const o=OPS.find(x=>x[0]===F.op);Q=F.op==='+'?(()=>{let q;do q=GEN.slime(2);while(!q.q.includes('+'));return q})():F.op==='−'?(()=>{let q;do q=GEN.slime(2);while(!q.q.includes('−'));return q})():F.op==='mix'?GEN[pick(['slime','golem','spider'])](3):GEN[o[2]](3)}
+ else if(F.mode==='speed'){const o=OPS.find(x=>x[0]===F.op);const lv=id=>Math.min(5,Math.max(2,skillTier(id)));Q=F.op==='+'?(()=>{let q;do q=GEN.slime(lv('slime'));while(!q.q.includes('+'));return q})():F.op==='−'?(()=>{let q;do q=GEN.slime(lv('slime'));while(!q.q.includes('−'));return q})():F.op==='mix'?(()=>{const id=pick(['slime','golem','spider']);return GEN[id](lv(id))})():GEN[o[2]](lv(o[2]))}
  else{tier=towerTier();const id=pick(['slime','golem','spider','ninja','phantom','wizard']);Q=GEN[id](tier);draw($('bossC'),id);$('bossName').textContent='Floor '+F.floor;$('info').textContent=`Floor ${F.floor} · Best ${S.towerBest||0}`}
  F.Q=Q;F.a=Q.a;F.typed=F.mode==='speed'||TIERS[tier-1].type;
  $('q').textContent=Q.q+(/□|\?$/.test(Q.q)?'':' = ?');$('q').classList.toggle('long',!!Q.long);
@@ -625,8 +652,37 @@ const endSpeed=()=>{if(F.done)return;F.done=1;const f=F;S.best=S.best||{};const 
 const endTower=()=>{if(F.done)return;F.done=1;const f=F,reached=f.floor-1,prev=S.towerBest||0,nb=reached>prev;if(nb)S.towerBest=reached;const c=nb?battleCoins(Math.min(15,reached-prev)):0;addXP(Math.min(60,reached*3),c);tune(nb?[523,659,784,1047]:[392,330,262]);
  endView('tower',`<h2 class="px">${nb?'NEW RECORD!':'Tower over'}</h2><p>You climbed <b>${reached}</b> floor${reached===1?'':'s'}.<br>Best: ${S.towerBest||0} · +${Math.min(60,reached*3)} XP${c?' · +'+c+' coins':''}</p>`,startTower)};
 
+/* skill check */
+let TS=null;
+$('tKp').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'Enter'].map(k=>`<button data-k="${k}" class="${k==='Enter'?'fire':''}" aria-label="${k==='⌫'?'Delete':k}">${k}</button>`).join('');
+const startTest=()=>{stopTimers();TS={i:0,si:0,qn:0,lv:3,pass:{},fail:{},val:''};views('testView');tune([392,523,659]);tAsk()};
+const tAsk=()=>{const[id,name]=SKILLS[TS.si];TS.Q=GEN[id](TS.lv);TS.val='';TS.lock=false;
+ $('tStep').textContent=`${name} · Question ${TS.i+1} of ${SKILLS.length*3}`;$('tBar').style.width=TS.i/(SKILLS.length*3)*100+'%';
+ $('tQ').textContent=TS.Q.q+(/□|\?$/.test(TS.Q.q)?'':' = ?');$('tQ').classList.toggle('long',!!TS.Q.long);$('tTyped').textContent='\u00a0';$('tTyped').className='typed px'};
+const tAnswer=v=>{if(!TS||TS.lock)return;TS.lock=true;const[id]=SKILLS[TS.si],ok=v===TS.Q.a;
+ (ok?TS.pass:TS.fail)[id]=(ok?TS.pass:TS.fail)[id]||[];(ok?TS.pass:TS.fail)[id].push(TS.lv);
+ $('tTyped').className='typed px '+(ok?'ok':'bad');if(v===null)$('tTyped').textContent='Skipped';beep(ok?880:300,.1);
+ TS.lv=Math.max(1,Math.min(5,TS.lv+(ok?1:-1)));TS.i++;TS.qn++;
+ setTimeout(()=>{if(TS.qn>=3){TS.si++;TS.qn=0;TS.lv=3}if(TS.si>=SKILLS.length)return tDone();tAsk()},ok?450:650)};
+const tKey=k=>{if(!TS||TS.lock)return;if(k==='⌫')TS.val=TS.val.slice(0,-1);else if(k==='Enter'){if(TS.val!=='')tAnswer(+TS.val);return}else if(TS.val.length<6)TS.val+=k;$('tTyped').textContent=TS.val||'\u00a0';beep(500,.04)};
+$('tKp').onclick=e=>{const b=e.target.closest('[data-k]');if(b)tKey(b.dataset.k)};
+addEventListener('keydown',e=>{if($('testView').hidden||!$('pinbg').hidden)return;if(/^[0-9]$/.test(e.key))tKey(e.key);else if(e.key==='Backspace')tKey('⌫');else if(e.key==='Enter')tKey('Enter')});
+$('tIdk').onclick=()=>tAnswer(null);
+$('tQuit').onclick=()=>{TS=null;showPick()};
+const tDone=()=>{const res={};S.unlock=S.unlock||{};
+ for(const[id]of SKILLS){const P=TS.pass[id]||[],Fl=TS.fail[id]||[];const lowFail=Fl.length?Math.min(...Fl):9;const ok=P.filter(l=>l<lowFail);res[id]=Math.max(1,ok.length?Math.max(...ok):(P.length?Math.min(...P):1));S.unlock[id]=res[id]}
+ delete S.unlock.mega;S.placed=Date.now();const right=Object.values(TS.pass).reduce((a,b)=>a+b.length,0);TS=null;addXP(30);tune([523,659,784,1047]);
+ views('endView');const v=$('endView');
+ v.innerHTML=`<div class="art" id="endC" style="width:110px;margin:0 auto"></div><h2 class="px">Skill Check complete!</h2><p>You got ${right} of ${SKILLS.length*3} right. +30 XP. Here's where your bosses start:</p>
+ <div class="skres">${SKILLS.map(([id,n])=>`<div><span>${n}</span><span class="bar"><i style="width:${res[id]*20}%"></i></span><span>Level ${res[id]}</span></div>`).join('')}<div><span>MEGA BOSS</span><span class="bar"><i style="width:${megaUnlock()*20}%"></i></span><span>Level ${megaUnlock()}</span></div></div>
+ <p class="sub">Beat your starting level to earn stars and unlock the next one.</p><div class="row"><button class="btn" id="back">Go battle!</button></div>`;
+ draw($('endC'),'wizard');$('back').onclick=showPick};
+const renderMlv=()=>{const rows=[...SKILLS,['mega','MEGA BOSS (mixed)']];$('mlv').innerHTML=rows.map(([id,n])=>`<div><span>${n}</span><button data-dn="${id}" aria-label="Lower ${n}">−</button><b>Level ${unlockOf(id)}</b><button data-up="${id}" aria-label="Raise ${n}">+</button></div>`).join('')};
+$('mlv').onclick=e=>{const id=e.target.dataset.up||e.target.dataset.dn;if(!id)return;S.unlock=S.unlock||{};S.unlock[id]=Math.max(1,Math.min(5,unlockOf(id)+(e.target.dataset.up?1:-1)));save();renderMlv();renderReport()};
+$('redoSk').onclick=()=>{S.placed=0;save();toast('Skill Check reset. He will see it on the Boss Battle screen.')};
+
 /* boot */
-window.CB={GEN,get F(){return F}};
+window.CB={GEN,get F(){return F},get TS(){return TS}};
 const drawHero=()=>{draw($('heroC'),'hero');draw($('logoC'),'hero','40 22 120 130')};
 drawHero();renderM();hq();stats();
 if(location.hash==='#battle')tab('battle');
